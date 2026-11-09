@@ -1,0 +1,39 @@
+---
+componentName: rkdxos
+
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 900px,620px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+strings:
+  productName:         "@DISTRO_NAME@"
+  shortProductName:    "@DISTRO_NAME@"
+  version:             "@DISTRO_VERSION@"
+  shortVersion:        "@DISTRO_VERSION@"
+  versionedName:       "@DISTRO_NAME@ @DISTRO_VERSION@"
+  shortVersionedName:  "@DISTRO_NAME@ @DISTRO_VERSION@"
+  bootloaderEntryName: "@DISTRO_NAME@"
+  productUrl:          ""
+  supportUrl:          ""
+  knownIssuesUrl:      ""
+  releaseNotesUrl:     ""
+  donateUrl:           ""
+
+# PNGs gerados pelo build.sh a partir de assets/*.svg
+images:
+  productLogo:    "logo.png"
+  productIcon:    "logo.png"
+  productWelcome: "welcome.png"
+
+slideshow:
+  - "slide1.png"
+
+style:
+  SidebarBackground:   "#0c2a2e"
+  SidebarText:         "#ffffff"
+  SidebarTextSelect:   "#1fb978"
+  SidebarTextHighlight: "#ffffff"

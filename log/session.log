@@ -1,0 +1,430 @@
+=== START CALAMARES 3.3.5
+2026-11-08 - 15:52:35 [6]: void CalamaresApplication::init()
+2026-11-08 - 15:52:35 [6]:     Calamares version: 3.3.5 
+2026-11-08 - 15:52:35 [6]:     .. Using Qt version: 5.15.13 
+2026-11-08 - 15:52:35 [6]:     .. Build type: None 
+2026-11-08 - 15:52:35 [6]:     .. Using PyBind11 
+2026-11-08 - 15:52:35 [6]:     .. Using settings: "/etc/calamares/settings.conf" 
+2026-11-08 - 15:52:35 [6]:     .. Using log file: "/home/vereda/.cache/calamares/session.log" 
+2026-11-08 - 15:52:35 [6]:     .. Languages: ("ar", "as", "ast", "az", "az_AZ", "be", "bg", "bn", "ca", "ca@valencia", "cs_CZ", "da", "de", "el", "en", "en_GB", "eo", "es", "es_AR", "es_MX", "et", "eu", "fa", "fi_FI", "fr", "fur", "gl", "he", "hi", "hr", "hu", "id", "is", "it_IT", "ja", "ka", "ko", "lt", "ml", "mr", "nb", "nl", "oc", "pl", "pt_BR", "pt_PT", "ro", "ru", "si", "sk", "sl", "sq", "sr", "sr@latin", "sv", "tg", "th", "tr_TR", "uk", "vi", "zh_CN", "zh_TW") 
+2026-11-08 - 15:52:35 [6]: bool Calamares::initQmlModulesDir()
+2026-11-08 - 15:52:35 [6]:     Using Calamares QML directory "/usr/share/calamares/qml" 
+2026-11-08 - 15:52:35 [6]: Calamares::Branding::Branding(const QString&, QObject*, qreal)
+2026-11-08 - 15:52:35 [6]:     Using Calamares branding file at "/etc/calamares/branding/rkdxos/branding.desc" 
+2026-11-08 - 15:52:35 [2]: Calamares::Branding::Branding(const QString&, QObject*, qreal)
+2026-11-08 - 15:52:35 [2]:     WARNING: the branding component "/etc/calamares/branding/rkdxos" does not ship translations. 
+2026-11-08 - 15:52:35 [6]: Calamares::Branding::Branding(const QString&, QObject*, qreal)
+2026-11-08 - 15:52:35 [6]:     Loaded branding component "rkdxos" 
+2026-11-08 - 15:52:35 [2]: bool Calamares::validateStyleEntries(const QMap<QString, QString>&)
+2026-11-08 - 15:52:35 [2]:     WARNING: Unknown branding *style* entry "SidebarTextHighlight" 
+2026-11-08 - 15:52:35 [2]: bool Calamares::validateStyleEntries(const QMap<QString, QString>&)
+2026-11-08 - 15:52:35 [2]:     WARNING: Unknown branding *style* entry "SidebarTextSelect" 
+2026-11-08 - 15:52:35 [6]:     .. No translation for "tz_" "pt_BR" using default (en) 
+2026-11-08 - 15:52:35 [6]:     .. Loaded QRC translation "calamares_" "pt_BR" 
+2026-11-08 - 15:52:35 [6]:     .. STARTUP: initSettings, initQmlPath, initBranding done 
+2026-11-08 - 15:52:35 [6]:     .. STARTUP: initModuleManager: module init started 
+2026-11-08 - 15:52:35 [6]: void Calamares::ModuleManager::doInit()
+2026-11-08 - 15:52:35 [6]:     Found 59 modules 
+2026-11-08 - 15:52:35 [6]: void CalamaresApplication::initView()
+2026-11-08 - 15:52:35 [6]:     STARTUP: initModuleManager: all modules init done 
+2026-11-08 - 15:52:35 [6]: void CalamaresApplication::initView()
+2026-11-08 - 15:52:35 [6]:     STARTUP: initJobQueue done 
+2026-11-08 - 15:52:35 [6]: CalamaresWindow::CalamaresWindow(QWidget*)
+2026-11-08 - 15:52:35 [6]:     Available desktop QSize(1366, 728) minimum size QSize(1024, 520) 
+2026-11-08 - 15:52:35 [6]:     .. Proposed window size: 1024 620 
+2026-11-08 - 15:52:35 [2]: QString Calamares::_stylesheet(const QDir&)
+2026-11-08 - 15:52:35 [2]:     WARNING: The branding component "/etc/calamares/branding/rkdxos" does not ship stylesheet.qss. 
+2026-11-08 - 15:52:35 [6]: void CalamaresApplication::initView()
+2026-11-08 - 15:52:35 [6]:     STARTUP: CalamaresWindow created; loadModules started 
+2026-11-08 - 15:52:35 [6]: void Config::initLanguages()
+2026-11-08 - 15:52:35 [6]:     Trying to match locale "pt_BR" 
+2026-11-08 - 15:52:35 [6]: void Config::setLocaleIndex(int)
+2026-11-08 - 15:52:35 [6]:     Index 44 Selected locale "pt_BR" 
+2026-11-08 - 15:52:35 [6]:     .. No translation for "tz_" "pt_BR" using default (en) 
+2026-11-08 - 15:52:35 [6]:     .. Loaded QRC translation "calamares_" "pt_BR" 
+2026-11-08 - 15:52:35 [2]: bool getCheckInternetUrls(const QVariantMap&)
+2026-11-08 - 15:52:35 [2]:     WARNING: GeneralRequirements entry 'internetCheckUrl' is undefined in welcome.conf, reverting to default ( "http://example.com" ). 
+2026-11-08 - 15:52:35 [2]: void GeneralRequirements::setConfigurationMap(const QVariantMap&)
+2026-11-08 - 15:52:35 [2]:     WARNING: GeneralRequirements configuration map: 
+     check :   storage, ram, power, root, screen 
+     required :   storage, ram, root 
+     requiredRam :   2 
+     requiredStorage :   15 
+2026-11-08 - 15:52:35 [6]: virtual void Calamares::ViewModule::loadSelf()
+2026-11-08 - 15:52:35 [6]:     ViewModule "welcome@welcome" loading complete. 
+2026-11-08 - 15:52:35 [6]: QStringList loadLocales(const QString&)
+2026-11-08 - 15:52:35 [6]:     Loading locales from "/usr/share/i18n/SUPPORTED" 
+2026-11-08 - 15:52:35 [6]: QStringList loadLocales(const QString&)
+2026-11-08 - 15:52:35 [6]:     Read 510 lines 
+2026-11-08 - 15:52:35 [6]: QStringList loadLocales(const QString&)
+2026-11-08 - 15:52:35 [6]:     After filtering 327 lines 
+2026-11-08 - 15:52:35 [6]: virtual void Calamares::ViewModule::loadSelf()
+2026-11-08 - 15:52:35 [6]:     ViewModule "locale@locale" loading complete. 
+2026-11-08 - 15:52:35 [6]: KeyboardModelsModel::KeyboardModelsModel(QObject*)
+2026-11-08 - 15:52:35 [6]:     Loaded 186 keyboard models 
+2026-11-08 - 15:52:35 [6]: KeyboardGroupsSwitchersModel::KeyboardGroupsSwitchersModel(QObject*)
+2026-11-08 - 15:52:35 [6]:     Loaded 40 keyboard groups 
+2026-11-08 - 15:52:35 [6]: KeyboardPage::KeyboardPage(Config*, QWidget*)
+2026-11-08 - 15:52:35 [6]:     Variants now total= 0 selected= -1 
+2026-11-08 - 15:52:35 [6]: KeyboardPage::KeyboardPage(Config*, QWidget*)
+2026-11-08 - 15:52:35 [6]:     Groups now total= 40 selected= -1 
+2026-11-08 - 15:52:35 [6]:     .. No translation for "kb_" "pt_BR" using default (en) 
+2026-11-08 - 15:52:35 [6]: void Config::getCurrentKeyboardLayoutXkb(QString&, QString&, QString&)
+2026-11-08 - 15:52:35 [6]:     ("pc", "br", "inet(evdev)\"") 
+2026-11-08 - 15:52:35 [6]: virtual void Calamares::ViewModule::loadSelf()
+2026-11-08 - 15:52:35 [6]:     ViewModule "keyboard@keyboard" loading complete. 
+2026-11-08 - 15:52:36 [6]: Calamares::Partition::InternalManager::InternalManager()
+2026-11-08 - 15:52:36 [6]:     KPMCore backend starting .. 
+2026-11-08 - 15:52:36 [6]: DEBUG (Qt): Loaded backend plugin:  "pmsfdiskbackendplugin"
+2026-11-08 - 15:52:36 [6]:     .. Backend @0x5d44453f52b0 "pmsfdiskbackendplugin" "1" 
+2026-11-08 - 15:52:36 [2]: void Config::fillConfigurationFSTypes(const QVariantMap&)
+2026-11-08 - 15:52:36 [2]:     WARNING: Partition-module setting *luksGeneration* not found or invalid. Defaulting to luks1. 
+2026-11-08 - 15:52:36 [2]: virtual void PartitionViewStep::setConfigurationMap(const QVariantMap&)
+2026-11-08 - 15:52:36 [2]:     WARNING: Partition-module setting *defaultPartitionTableType* is unset, will use gpt for efi or msdos for bios 
+2026-11-08 - 15:52:36 [2]: QString PartUtils::canonicalFilesystemName(const QString&, FileSystem::Type*)
+2026-11-08 - 15:52:36 [2]:     WARNING: Filesystem "unknown" not found, using ext4 
+2026-11-08 - 15:52:36 [6]: virtual void Calamares::ViewModule::loadSelf()
+2026-11-08 - 15:52:36 [6]:     ViewModule "partition@partition" loading complete. 
+2026-11-08 - 15:52:36 [6]:     .. minLength set to 4 
+2026-11-08 - 15:52:36 [6]: virtual void Calamares::ViewModule::loadSelf()
+2026-11-08 - 15:52:36 [6]:     ViewModule "users@users" loading complete. 
+2026-11-08 - 15:52:36 [6]: virtual void Calamares::ViewModule::loadSelf()
+2026-11-08 - 15:52:36 [6]:     ViewModule "summary@summary" loading complete. 
+2026-11-08 - 15:52:36 [6]: void Calamares::ModuleManager::loadModules()
+2026-11-08 - 15:52:36 [6]:     Module "partition@partition" already loaded. 
+2026-11-08 - 15:52:36 [6]: virtual void Calamares::CppJobModule::loadSelf()
+2026-11-08 - 15:52:36 [6]:     CppJobModule "machineid@machineid" loading complete. 
+2026-11-08 - 15:52:36 [2]: void Calamares::Module::loadConfigurationFile(const QString&)
+2026-11-08 - 15:52:36 [2]:     WARNING: No config file for "fstab" found anywhere at 
+     "/etc/calamares/modules/fstab.conf" 
+     "/usr/share/calamares/modules/fstab.conf" 
+2026-11-08 - 15:52:36 [6]: void Calamares::ModuleManager::loadModules()
+2026-11-08 - 15:52:36 [6]:     Module "locale@locale" already loaded. 
+2026-11-08 - 15:52:36 [6]: void Calamares::ModuleManager::loadModules()
+2026-11-08 - 15:52:36 [6]:     Module "keyboard@keyboard" already loaded. 
+2026-11-08 - 15:52:36 [6]: virtual void Calamares::CppJobModule::loadSelf()
+2026-11-08 - 15:52:36 [6]:     CppJobModule "shellprocess@postinstall" loading complete. 
+2026-11-08 - 15:52:36 [6]: void Calamares::ModuleManager::loadModules()
+2026-11-08 - 15:52:36 [6]:     Module "users@users" already loaded. 
+2026-11-08 - 15:52:36 [2]: void Calamares::Module::loadConfigurationFile(const QString&)
+2026-11-08 - 15:52:36 [2]:     WARNING: No config file for "initramfs" found anywhere at 
+     "/etc/calamares/modules/initramfs.conf" 
+     "/usr/share/calamares/modules/initramfs.conf" 
+2026-11-08 - 15:52:36 [6]: virtual void Calamares::CppJobModule::loadSelf()
+2026-11-08 - 15:52:36 [6]:     CppJobModule "initramfs@initramfs" loading complete. 
+2026-11-08 - 15:52:36 [2]: void Calamares::Module::loadConfigurationFile(const QString&)
+2026-11-08 - 15:52:36 [2]:     WARNING: No config file for "umount" found anywhere at 
+     "/etc/calamares/modules/umount.conf" 
+     "/usr/share/calamares/modules/umount.conf" 
+2026-11-08 - 15:52:36 [6]: virtual void Calamares::CppJobModule::loadSelf()
+2026-11-08 - 15:52:36 [6]:     CppJobModule "umount@umount" loading complete. 
+2026-11-08 - 15:52:36 [6]: virtual void Calamares::ViewModule::loadSelf()
+2026-11-08 - 15:52:36 [6]:     ViewModule "finished@finished" loading complete. 
+2026-11-08 - 15:52:36 [6]: void Config::xkbApply()
+2026-11-08 - 15:52:36 [6]:     xkbmap selection changed to:  "br" - "" 
+2026-11-08 - 15:52:36 [6]:     .. No translation for "kb_" "pt_BR" using default (en) 
+2026-11-08 - 15:52:36 [6]: void CalamaresApplication::initViewSteps()
+2026-11-08 - 15:52:36 [6]:     STARTUP: loadModules for all modules done 
+2026-11-08 - 15:52:36 [6]: void Calamares::ModuleManager::checkRequirements()
+2026-11-08 - 15:52:36 [6]:     Checking module requirements .. 
+2026-11-08 - 15:52:36 [6]: void CalamaresApplication::initViewSteps()
+2026-11-08 - 15:52:36 [6]:     STARTUP: Window now visible and ProgressTreeView populated 
+2026-11-08 - 15:52:36 [6]:     .. 8 view steps loaded. 
+2026-11-08 - 15:52:36 [6]: QPair<Calamares::Network::RequestStatus, QNetworkReply*> synchronousRun(QNetworkAccessManager*, const QUrl&, const Calamares::Network::RequestOptions&)
+2026-11-08 - 15:52:36 [6]:     HTTP error QNetworkReply::HostNotFoundError on request for QUrl("https://geoip.kde.org/v1/calamares") 
+2026-11-08 - 15:52:36 [6]: bool GeneralRequirements::checkHasPower()
+2026-11-08 - 15:52:36 [6]:     A battery exists, checking for mains power. 
+2026-11-08 - 15:52:36 [6]: Calamares::RequirementsList GeneralRequirements::checkRequirements()
+2026-11-08 - 15:52:36 [6]:     GeneralRequirements output: 
+     storage :   16106127360 
+     enoughStorage :   true 
+     RAM :   2147483648 
+     enoughRam :   true 
+     hasPower :   true 
+     hasInternet :   unchecked 
+     isRoot :   true 
+2026-11-08 - 15:52:36 [6]: void Calamares::RequirementsChecker::addCheckedRequirements(Calamares::Module*)
+2026-11-08 - 15:52:36 [6]:     Got 5 requirement results from "welcome" 
+2026-11-08 - 15:52:37 [6]: void Calamares::RequirementsChecker::reportProgress()
+2026-11-08 - 15:52:37 [6]:     Remaining modules: 1 
+     "partition" 
+2026-11-08 - 15:52:38 [6]: DEBUG (Qt): smartctl initialization failed for  "/dev/sda" :  Arquivo ou diretório inexistente
+2026-11-08 - 15:52:38 [6]: DEBUG (Qt): error during smart output parsing for  "/dev/sda" :  Sucesso
+2026-11-08 - 15:52:38 [6]: DEBUG (Qt): smartctl initialization failed for  "/dev/sdb" :  Arquivo ou diretório inexistente
+2026-11-08 - 15:52:38 [6]: DEBUG (Qt): error during smart output parsing for  "/dev/sdb" :  Sucesso
+2026-11-08 - 15:52:38 [2]: WARNING (Qt): unknown file system type  ""  on  "/dev/sdb1"
+2026-11-08 - 15:52:38 [2]: WARNING (Qt): unknown file system type  ""  on  "/dev/sdb4"
+2026-11-08 - 15:52:38 [6]: QList<Device*> PartUtils::getDevices(DeviceType)
+2026-11-08 - 15:52:38 [6]:     Removing unsuitable devices: 2 candidates. 
+2026-11-08 - 15:52:38 [6]:     .. Running ("blkid", "/dev/sda") 
+2026-11-08 - 15:52:38 [6]:     .. Running ("blkid", "") 
+2026-11-08 - 15:52:38 [6]:     .. Target cmd: ("blkid", "") Exit code: 2 (no output) 
+2026-11-08 - 15:52:38 [6]:     .. Running ("blkid", "/dev/sda1") 
+2026-11-08 - 15:52:38 [6]:     .. Running ("blkid", "") 
+2026-11-08 - 15:52:38 [6]:     .. Target cmd: ("blkid", "") Exit code: 2 (no output) 
+2026-11-08 - 15:52:38 [6]:     .. Running ("blkid", "/dev/sdb") 
+2026-11-08 - 15:52:38 [6]:     .. Removing device with iso9660 filesystem (probably a CD) on it "/dev/sdb" 
+2026-11-08 - 15:52:38 [6]:     .. there are 1 devices left. 
+2026-11-08 - 15:52:38 [6]: void PartitionCoreModule::doInit()
+2026-11-08 - 15:52:38 [6]:     LIST OF DETECTED DEVICES: 
+2026-11-08 - 15:52:38 [6]:     .. node	capacity	name	prettyName 
+2026-11-08 - 15:52:38 [6]:     .. "/dev/sda" 1000202273280 DevName$8f05bce7 DevNamePretty$ec57790e 
+2026-11-08 - 15:52:38 [6]:     .. 1 devices detected. 
+2026-11-08 - 15:52:39 [6]: void Calamares::RequirementsChecker::reportProgress()
+2026-11-08 - 15:52:39 [6]:     Remaining modules: 1 
+     "partition" 
+2026-11-08 - 15:52:40 [6]: void Calamares::RequirementsChecker::reportProgress()
+2026-11-08 - 15:52:40 [6]:     Remaining modules: 1 
+     "partition" 
+2026-11-08 - 15:52:41 [6]:     .. Running ("blkid", "-s", "TYPE", "-o", "value", "/dev/sdb3") 
+2026-11-08 - 15:52:41 [6]: FstabEntryList PartUtils::lookForFstabEntries(const QString&)
+2026-11-08 - 15:52:41 [6]:     Checking device "/dev/sdb3" for fstab (fs= "hfsplus" ) 
+2026-11-08 - 15:52:41 [6]:     .. Running ("mount", "-o", "ro", "/dev/sdb3", "/tmp/calamares-ssUKPY") 
+2026-11-08 - 15:52:41 [6]:     .. Target cmd: ("mount", "-o", "ro", "/dev/sdb3", "/tmp/calamares-ssUKPY") Exit code: 32 output:
+ mount: /tmp/calamares-ssUKPY: /dev/sdb3 already mounted or mount point busy.
+       dmesg(1) may have more information after failed mount system call.
+2026-11-08 - 15:52:41 [6]:     .. Running ("udevadm", "settle") 
+2026-11-08 - 15:52:41 [6]:     .. Running ("sync") 
+2026-11-08 - 15:52:41 [2]: Calamares::Partition::TemporaryMount::TemporaryMount(const QString&, const QString&, const QString&)
+2026-11-08 - 15:52:41 [2]:     WARNING: Mount of "/dev/sdb3" on "/tmp/calamares-ssUKPY" failed, code 32 
+2026-11-08 - 15:52:41 [2]: FstabEntryList PartUtils::lookForFstabEntries(const QString&)
+2026-11-08 - 15:52:41 [2]:     WARNING: Could not mount existing fs 
+2026-11-08 - 15:52:41 [2]: bool PartUtils::canBeResized(DeviceModel*, const QString&, const Logger::Once&)
+2026-11-08 - 15:52:41 [2]:     WARNING: Can not resize "/dev/sdb3" , no Partition* found. 
+2026-11-08 - 15:52:41 [6]: OsproberEntryList PartUtils::runOsprober(DeviceModel*)
+2026-11-08 - 15:52:41 [6]:     os-prober lines after cleanup: 
+     "/dev/sdb3:Mac OS X:MacOSX:macosx" 
+2026-11-08 - 15:52:41 [6]: void PartitionCoreModule::scanForEfiSystemPartitions()
+2026-11-08 - 15:52:41 [6]:     system is EFI and new EFI system partition has been found. 
+2026-11-08 - 15:52:41 [6]: void Calamares::RequirementsChecker::addCheckedRequirements(Calamares::Module*)
+2026-11-08 - 15:52:41 [6]:     Got 1 requirement results from "partition" 
+2026-11-08 - 15:52:41 [6]: bool ChoicePage::calculateNextEnabled() const
+2026-11-08 - 15:52:41 [6]:     No partitioning choice has been made yet 
+2026-11-08 - 15:52:41 [6]: void ChoicePage::updateDeviceStatePreview()
+2026-11-08 - 15:52:41 [6]:     Updating partitioning state widgets. 
+2026-11-08 - 15:52:41 [6]: void ChoicePage::setupActions()
+2026-11-08 - 15:52:41 [6]:     Setting up actions for "/dev/sda" with 0 entries. 
+2026-11-08 - 15:52:41 [6]: bool PartUtils::canBeResized(Partition*, const Logger::Once&)
+2026-11-08 - 15:52:41 [6]:     Can not resize "/dev/sda" , filesystem "desconhecida" does not support resize. 
+2026-11-08 - 15:52:41 [6]: bool PartUtils::canBeReplaced(Partition*, const Logger::Once&)
+2026-11-08 - 15:52:41 [6]:     Checking if "/dev/sda" can be replaced. 
+2026-11-08 - 15:52:41 [6]:     ..  NO, insufficient storage 
+     Required  storage B: 16642998272 "(15GiB)" 
+     Available storage B: 1048576 "(0GiB)" 
+2026-11-08 - 15:52:41 [6]: bool PartUtils::canBeResized(Partition*, const Logger::Once&)
+2026-11-08 - 15:52:41 [6]:     Can not resize "/dev/sda1" , filesystem "fat32" does not support resize. 
+2026-11-08 - 15:52:41 [6]: bool PartUtils::canBeReplaced(Partition*, const Logger::Once&)
+2026-11-08 - 15:52:41 [6]:     Checking if "/dev/sda1" can be replaced. 
+2026-11-08 - 15:52:41 [6]:     ..  NO, insufficient storage 
+     Required  storage B: 16642998272 "(15GiB)" 
+     Available storage B: 536870912 "(0GiB)" 
+2026-11-08 - 15:52:41 [6]: bool PartUtils::canBeResized(Partition*, const Logger::Once&)
+2026-11-08 - 15:52:41 [6]:     Can not resize "/dev/sda" , filesystem "desconhecida" does not support resize. 
+2026-11-08 - 15:52:41 [6]: bool PartUtils::canBeReplaced(Partition*, const Logger::Once&)
+2026-11-08 - 15:52:41 [6]:     Checking if "/dev/sda" can be replaced. 
+2026-11-08 - 15:52:41 [6]: bool PartUtils::canBeReplaced(Partition*, const Logger::Once&)
+2026-11-08 - 15:52:41 [6]:     Partition "/dev/sda" authorized for replace install. 
+2026-11-08 - 15:52:41 [6]:     .. contains replaceable "não alocado" 
+2026-11-08 - 15:52:41 [6]: ChoicePage::setupActions()::<lambda()>
+2026-11-08 - 15:52:41 [6]:     Setting texts for 0 osprober entries 
+2026-11-08 - 15:52:41 [6]: void ChoicePage::setupActions()
+2026-11-08 - 15:52:41 [6]:     No partitions available for resize-action. 
+2026-11-08 - 15:52:41 [6]: void ChoicePage::continueApplyDeviceChoice()
+2026-11-08 - 15:52:41 [6]:     Previous device -1 new device 0 
+2026-11-08 - 15:52:41 [6]: void ChoicePage::applyActionChoice(InstallChoice)
+2026-11-08 - 15:52:41 [6]:     InstallChoice Config::NoChoice "none" 
+2026-11-08 - 15:52:41 [6]: bool ChoicePage::calculateNextEnabled() const
+2026-11-08 - 15:52:41 [6]:     No partitioning choice has been made yet 
+2026-11-08 - 15:52:41 [6]: void ChoicePage::updateActionChoicePreview(InstallChoice)
+2026-11-08 - 15:52:41 [6]:     Updating partitioning preview widgets. 
+2026-11-08 - 15:52:41 [6]: bool ChoicePage::calculateNextEnabled() const
+2026-11-08 - 15:52:41 [6]:     No partitioning choice has been made yet 
+2026-11-08 - 15:52:41 [6]: bool ChoicePage::calculateNextEnabled() const
+2026-11-08 - 15:52:41 [6]:     No partitioning choice has been made yet 
+2026-11-08 - 15:52:41 [6]: void Calamares::RequirementsChecker::finished()
+2026-11-08 - 15:52:41 [6]:     All requirements have been checked. 
+2026-11-08 - 15:52:41 [6]: void Calamares::RequirementsModel::describe() const
+2026-11-08 - 15:52:41 [6]:     Requirements model has 6 items 
+2026-11-08 - 15:52:41 [6]:     .. requirement 0 "storage" satisfied? true mandatory? true 
+2026-11-08 - 15:52:41 [6]:     .. requirement 1 "ram" satisfied? true mandatory? true 
+2026-11-08 - 15:52:41 [6]:     .. requirement 2 "power" satisfied? true mandatory? false 
+2026-11-08 - 15:52:41 [6]:     .. requirement 3 "root" satisfied? true mandatory? true 
+2026-11-08 - 15:52:41 [6]:     .. requirement 4 "screen" satisfied? true mandatory? false 
+2026-11-08 - 15:52:41 [6]:     .. requirement 5 "partitions" satisfied? true mandatory? true 
+2026-11-08 - 15:52:42 [6]: static LocaleConfiguration LocaleConfiguration::fromLanguageAndLocation(const QString&, const QStringList&, const QString&)
+2026-11-08 - 15:52:42 [6]:     Mapping "pt_BR" in "BR" to locale. 
+2026-11-08 - 15:52:42 [6]:     .. Got best match for "pt_BR" as "pt_BR.UTF-8" 
+2026-11-08 - 15:52:42 [6]: static LocaleConfiguration LocaleConfiguration::fromLanguageAndLocation(const QString&, const QStringList&, const QString&)
+2026-11-08 - 15:52:42 [6]:     Mapping "pt_BR" in "BR" to locale. 
+2026-11-08 - 15:52:42 [6]:     .. Got best match for "pt_BR" as "pt_BR.UTF-8" 
+2026-11-08 - 15:52:42 [6]: static LocaleConfiguration LocaleConfiguration::fromLanguageAndLocation(const QString&, const QStringList&, const QString&)
+2026-11-08 - 15:52:42 [6]:     Mapping "pt_BR" in "BR" to locale. 
+2026-11-08 - 15:52:42 [6]:     .. Got best match for "pt_BR" as "pt_BR.UTF-8" 
+2026-11-08 - 15:52:43 [6]: void Config::guessLocaleKeyboardLayout()
+2026-11-08 - 15:52:43 [6]:     Got locale language "pt_BR.UTF-8" 
+2026-11-08 - 15:52:43 [6]:     .. looking for locale part "BR" 
+2026-11-08 - 15:52:43 [6]:     .. matched "br" 
+2026-11-08 - 15:52:43 [6]: void guessLayout(const QStringList&, KeyboardLayoutModel*, KeyboardVariantsModel*)
+2026-11-08 - 15:52:43 [6]:     Next level: "pt" 
+2026-11-08 - 15:52:46 [6]: void ChoicePage::applyActionChoice(InstallChoice)
+2026-11-08 - 15:52:46 [6]:     InstallChoice Config::Erase "erase" 
+2026-11-08 - 15:52:46 [6]: PartitionTable* CreatePartitionTableJob::createTable()
+2026-11-08 - 15:52:46 [6]:     CreatePartitionTableJob::createTable trying to make table for device "/dev/sda" 
+2026-11-08 - 15:52:46 [2]: void PartitionCoreModule::scanForEfiSystemPartitions()
+2026-11-08 - 15:52:46 [2]:     WARNING: system is EFI but no EFI system partitions found. 
+2026-11-08 - 15:52:46 [6]: void PartitionCoreModule::scanForEfiSystemPartitions()
+2026-11-08 - 15:52:46 [6]:     system is EFI and new EFI system partition has been found. 
+2026-11-08 - 15:52:46 [6]: void PartitionCoreModule::dumpQueue() const
+2026-11-08 - 15:52:46 [6]:     # Queue: 
+2026-11-08 - 15:52:46 [6]:     .. ## Device: "/dev/sda" 
+2026-11-08 - 15:52:46 [6]:     .. - CreatePartitionTableJob 
+2026-11-08 - 15:52:46 [6]:     .. - CreatePartitionJob 
+2026-11-08 - 15:52:46 [6]:     .. - SetPartFlagsJob 
+2026-11-08 - 15:52:46 [6]:     .. - CreatePartitionJob 
+2026-11-08 - 15:52:46 [6]: void ChoicePage::updateActionChoicePreview(InstallChoice)
+2026-11-08 - 15:52:46 [6]:     Updating partitioning preview widgets. 
+2026-11-08 - 15:53:34 [2]: WARNING (Qt): QObject::setParent: Cannot set parent, new parent is in a different thread
+2026-11-08 - 15:53:34 [6]: virtual QString PartitionViewStep::prettyStatus() const
+2026-11-08 - 15:53:34 [6]:     Summary for Partition 1 Config::Erase 
+2026-11-08 - 15:53:34 [6]: QStringList findEssentialLVs(const QList<PartitionCoreModule::DeviceInfo*>&)
+2026-11-08 - 15:53:34 [6]:     Checking LVM use on 1 devices 
+2026-11-08 - 15:53:34 [6]: QVariantList FillGlobalStorageJob::createPartitionList() const
+2026-11-08 - 15:53:34 [6]:     Building partition information map 
+2026-11-08 - 15:53:34 [6]:     .. partitions on "/dev/sda" 
+2026-11-08 - 15:53:34 [6]:     ..  mapping for "" "não alocado" 
+     partlabel :   "" 
+     partition-uuid (partuuid) :   "PartUUID$19436700" 
+     parttype :   "" 
+     partattrs :   "0" 
+     mountPoint: :   "" 
+     fs: :   "unknown" 
+     fsName :   "desconhecida" 
+     filesystem-uuid (uuid) :   "FSUUID$6ea9dbc" 
+     claimed :   "false" 
+2026-11-08 - 15:53:34 [6]:     ..  mapping for "" "Nova partição" 
+     partlabel :   "" 
+     partition-uuid (partuuid) :   "PartUUID$19436700" 
+     parttype :   "" 
+     partattrs :   "0" 
+     mountPoint: :   "/boot/efi" 
+     fs: :   "fat32" 
+     fsName :   "fat32" 
+     filesystem-uuid (uuid) :   "FSUUID$6ea9dbc" 
+     claimed :   "true" 
+2026-11-08 - 15:53:34 [6]:     ..  mapping for "" "Nova partição" 
+     partlabel :   "rootfs" 
+     partition-uuid (partuuid) :   "PartUUID$19436700" 
+     parttype :   "" 
+     partattrs :   "0" 
+     mountPoint: :   "/" 
+     fs: :   "ext4" 
+     fsName :   "ext4" 
+     filesystem-uuid (uuid) :   "FSUUID$6ea9dbc" 
+     claimed :   "true" 
+2026-11-08 - 15:53:34 [6]: QVariantList FillGlobalStorageJob::createPartitionList() const
+2026-11-08 - 15:53:34 [6]:     Building partition information map 
+2026-11-08 - 15:53:34 [6]:     .. partitions on "/dev/sda" 
+2026-11-08 - 15:53:34 [6]:     ..  mapping for "" "não alocado" 
+     partlabel :   "" 
+     partition-uuid (partuuid) :   "PartUUID$19436700" 
+     parttype :   "" 
+     partattrs :   "0" 
+     mountPoint: :   "" 
+     fs: :   "unknown" 
+     fsName :   "desconhecida" 
+     filesystem-uuid (uuid) :   "FSUUID$6ea9dbc" 
+     claimed :   "false" 
+2026-11-08 - 15:53:34 [6]:     ..  mapping for "" "Nova partição" 
+     partlabel :   "" 
+     partition-uuid (partuuid) :   "PartUUID$19436700" 
+     parttype :   "" 
+     partattrs :   "0" 
+     mountPoint: :   "/boot/efi" 
+     fs: :   "fat32" 
+     fsName :   "fat32" 
+     filesystem-uuid (uuid) :   "FSUUID$6ea9dbc" 
+     claimed :   "true" 
+2026-11-08 - 15:53:34 [6]:     ..  mapping for "" "Nova partição" 
+     partlabel :   "rootfs" 
+     partition-uuid (partuuid) :   "PartUUID$19436700" 
+     parttype :   "" 
+     partattrs :   "0" 
+     mountPoint: :   "/" 
+     fs: :   "ext4" 
+     fsName :   "ext4" 
+     filesystem-uuid (uuid) :   "FSUUID$6ea9dbc" 
+     claimed :   "true" 
+2026-11-08 - 15:53:34 [2]: WARNING (Qt): QLayout: Attempting to add QLayout "" to QWidget "", which already has a layout
+2026-11-08 - 15:53:34 [2]: WARNING (Qt): QObject::setParent: Cannot set parent, new parent is in a different thread
+2026-11-08 - 15:53:34 [6]: QStringList findEssentialLVs(const QList<PartitionCoreModule::DeviceInfo*>&)
+2026-11-08 - 15:53:34 [6]:     Checking LVM use on 1 devices 
+2026-11-08 - 15:53:34 [6]: QVariantList FillGlobalStorageJob::createPartitionList() const
+2026-11-08 - 15:53:34 [6]:     Building partition information map 
+2026-11-08 - 15:53:34 [6]:     .. partitions on "/dev/sda" 
+2026-11-08 - 15:53:34 [6]:     ..  mapping for "" "não alocado" 
+     partlabel :   "" 
+     partition-uuid (partuuid) :   "PartUUID$19436700" 
+     parttype :   "" 
+     partattrs :   "0" 
+     mountPoint: :   "" 
+     fs: :   "unknown" 
+     fsName :   "desconhecida" 
+     filesystem-uuid (uuid) :   "FSUUID$6ea9dbc" 
+     claimed :   "false" 
+2026-11-08 - 15:53:34 [6]:     ..  mapping for "" "Nova partição" 
+     partlabel :   "" 
+     partition-uuid (partuuid) :   "PartUUID$19436700" 
+     parttype :   "" 
+     partattrs :   "0" 
+     mountPoint: :   "/boot/efi" 
+     fs: :   "fat32" 
+     fsName :   "fat32" 
+     filesystem-uuid (uuid) :   "FSUUID$6ea9dbc" 
+     claimed :   "true" 
+2026-11-08 - 15:53:34 [6]:     ..  mapping for "" "Nova partição" 
+     partlabel :   "rootfs" 
+     partition-uuid (partuuid) :   "PartUUID$19436700" 
+     parttype :   "" 
+     partattrs :   "0" 
+     mountPoint: :   "/" 
+     fs: :   "ext4" 
+     fsName :   "ext4" 
+     filesystem-uuid (uuid) :   "FSUUID$6ea9dbc" 
+     claimed :   "true" 
+2026-11-08 - 15:53:34 [6]: QVariantList FillGlobalStorageJob::createPartitionList() const
+2026-11-08 - 15:53:34 [6]:     Building partition information map 
+2026-11-08 - 15:53:34 [6]:     .. partitions on "/dev/sda" 
+2026-11-08 - 15:53:34 [6]:     ..  mapping for "" "não alocado" 
+     partlabel :   "" 
+     partition-uuid (partuuid) :   "PartUUID$19436700" 
+     parttype :   "" 
+     partattrs :   "0" 
+     mountPoint: :   "" 
+     fs: :   "unknown" 
+     fsName :   "desconhecida" 
+     filesystem-uuid (uuid) :   "FSUUID$6ea9dbc" 
+     claimed :   "false" 
+2026-11-08 - 15:53:34 [6]:     ..  mapping for "" "Nova partição" 
+     partlabel :   "" 
+     partition-uuid (partuuid) :   "PartUUID$19436700" 
+     parttype :   "" 
+     partattrs :   "0" 
+     mountPoint: :   "/boot/efi" 
+     fs: :   "fat32" 
+     fsName :   "fat32" 
+     filesystem-uuid (uuid) :   "FSUUID$6ea9dbc" 
+     claimed :   "true" 
+2026-11-08 - 15:53:34 [6]:     ..  mapping for "" "Nova partição" 
+     partlabel :   "rootfs" 
+     partition-uuid (partuuid) :   "PartUUID$19436700" 
+     parttype :   "" 
+     partattrs :   "0" 
+     mountPoint: :   "/" 
+     fs: :   "ext4" 
+     fsName :   "ext4" 
+     filesystem-uuid (uuid) :   "FSUUID$6ea9dbc" 
+     claimed :   "true" 
+2026-11-08 - 15:54:22 [6]: PartitionBarsView::PartitionBarsView(QWidget*)::<lambda(const QModelIndex&)>
+2026-11-08 - 15:54:22 [6]:     Clicked row 2 
+2026-11-08 - 15:54:23 [6]: PartitionBarsView::PartitionBarsView(QWidget*)::<lambda(const QModelIndex&)>
+2026-11-08 - 15:54:23 [6]:     Clicked row 1 

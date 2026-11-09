@@ -1,0 +1,4 @@
+# rkdxOS: Snap bloqueado (igual ao Linux Mint). Use .deb ou Flatpak.
+Package: snapd
+Pin: release a=*
+Pin-Priority: -10

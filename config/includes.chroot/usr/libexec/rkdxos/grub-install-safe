@@ -1,0 +1,51 @@
+#!/bin/bash
+# Usado pelo Calamares no lugar do grub-install (ver bootloader.conf).
+# Roda DENTRO do sistema recém-instalado (chroot).
+#
+# 1) Garante que /proc, /sys, /dev e efivars estejam montados no chroot.
+#    Sem isso o grub-install falha com:
+#      "cannot find a device for /boot/grub (is /dev mounted?)"
+# 2) Se gravar a entrada de boot na NVRAM do firmware falhar (alguns notebooks
+#    bloqueiam), tenta de novo sem NVRAM (--no-nvram) e instala também no
+#    caminho padrão EFI/BOOT/BOOTX64.EFI (--removable), que todo firmware acha.
+#
+# Tudo fica registrado em /var/log/veredas-grub-install.log no sistema instalado.
+set -o pipefail
+log=/var/log/veredas-grub-install.log
+say() { echo "$*" | tee -a "$log"; }
+
+# ---------- 1) ambiente do chroot ----------
+/usr/libexec/rkdxos/ensure-mounts.sh
+
+{
+  echo "== diagnóstico"
+  echo "raiz: $(findmnt -no SOURCE,FSTYPE /)  /boot/efi: $(findmnt -no SOURCE,FSTYPE /boot/efi)"
+  echo "grub-probe /boot/grub: $(grub-probe -t device /boot/grub 2>&1)"
+  findmnt -lo TARGET,SOURCE,FSTYPE | grep -vE '^/(proc|sys|run)/' | head -20
+} >> "$log" 2>&1
+
+# Raiz precisa ser uma partição de disco; se não for, o particionamento falhou
+# (sistema copiado para a RAM do live) e não adianta tentar o grub-install.
+rootsrc=$(findmnt -no SOURCE / 2>/dev/null)
+case "$rootsrc" in
+  /dev/*) ;;
+  *) say "== ERRO: a raiz '/' não está numa partição de disco (fonte: '${rootsrc:-nenhuma}')."
+     say "   O particionamento não criou/montou a partição '/'. Veja o passo de partições no session.log."
+     exit 1 ;;
+esac
+
+# ---------- 2) instalação ----------
+say "== grub-install $*"
+if grub-install "$@" 2>&1 | tee -a "$log"; then
+  exit 0
+fi
+
+case " $* " in
+  *" --target=x86_64-efi "*) ;;
+  *) say "== falhou (BIOS)"; exit 1 ;;
+esac
+
+say "== falhou; tentando sem NVRAM + caminho padrão EFI/BOOT"
+# (o grub-install do Ubuntu não tem --force-extra-removable; fazemos em 2 passos)
+grub-install "$@" --no-nvram 2>&1 | tee -a "$log" || exit 1
+grub-install "$@" --no-nvram --removable 2>&1 | tee -a "$log"

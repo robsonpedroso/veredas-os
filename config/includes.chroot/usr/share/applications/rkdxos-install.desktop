@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar o @DISTRO_NAME@
+Name[en]=Install @DISTRO_NAME@
+Comment=Instala o @DISTRO_NAME@ neste computador
+Exec=sudo -E calamares
+Icon=rkdxos
+Terminal=false
+Categories=System;

@@ -1,0 +1,14 @@
+#!/bin/sh
+# Sessão live: login automático no Plasma (X11) com o usuário do casper.
+PREREQ=""
+prereqs() { echo "$PREREQ"; }
+case "$1" in
+  prereqs) prereqs; exit 0 ;;
+esac
+
+mkdir -p /root/etc/sddm.conf.d
+cat > /root/etc/sddm.conf.d/zz-rkdxos-live.conf <<EOF
+[Autologin]
+User=${USERNAME:-rkdx}
+Session=plasma
+EOF

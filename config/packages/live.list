@@ -1,0 +1,8 @@
+# Pacotes que só existem na ISO live.
+# calamares e casper são REMOVIDOS do sistema instalado
+# (ver config/includes.chroot/usr/libexec/rkdxos/postinstall.sh).
+casper
+calamares
+squashfs-tools
+mtools
+rsync

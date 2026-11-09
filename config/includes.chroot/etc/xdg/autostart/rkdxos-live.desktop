@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=@DISTRO_NAME@ live session
+Exec=/usr/libexec/rkdxos/live-session.sh
+OnlyShowIn=KDE;
+NoDisplay=true
