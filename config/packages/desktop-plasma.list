@@ -1,0 +1,19 @@
+# Edição Plasma (DESKTOP="plasma" em config/rkdxos.conf)
+
+language-pack-kde-pt
+plymouth-theme-breeze
+
+# --- Rede / áudio / bluetooth no painel ---
+plasma-nm plasma-pa bluedevil
+
+# --- KDE Plasma (mínimo) ---
+kde-plasma-desktop plasma-workspace-wayland kwin-x11
+sddm sddm-theme-breeze kde-config-sddm
+systemsettings kscreen powerdevil polkit-kde-agent-1 kio-extras
+breeze-gtk-theme kde-config-gtk-style xdg-desktop-portal-kde
+
+# --- Aplicativos (poucos, de propósito) ---
+konsole dolphin kwrite ark
+
+# --- Loja: o usuário instala o resto ---
+plasma-discover plasma-discover-backend-flatpak flatpak packagekit

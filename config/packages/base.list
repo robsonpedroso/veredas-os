@@ -1,0 +1,28 @@
+# Pacotes comuns às duas edições (Plasma e Trinity). Um ou mais por linha, "#" = comentário.
+# Instalados com --no-install-recommends: só entra o que está aqui + dependências.
+# Os pacotes de cada interface ficam em desktop-plasma.list e desktop-trinity.list.
+
+# --- Base ---
+ubuntu-minimal sudo locales tzdata keyboard-configuration console-setup
+language-pack-pt language-pack-en
+bash-completion nano less curl wget ca-certificates software-properties-common
+xdg-user-dirs udisks2 upower ntfs-3g exfatprogs dosfstools unzip zip zstd
+linux-firmware intel-microcode amd64-microcode
+plymouth plymouth-label   # label = texto no boot (ex.: senha do disco)
+
+# --- Boot (GRUB para UEFI e BIOS) ---
+grub2-common grub-pc-bin grub-efi-amd64-bin grub-efi-amd64-signed shim-signed
+efibootmgr os-prober ucf
+
+# --- Rede / áudio / bluetooth (a parte gráfica de cada um fica na lista da interface) ---
+network-manager systemd-resolved
+# Wi-Fi: o NM só "recomenda" estes (e o build usa --no-install-recommends)
+wpasupplicant wireless-regdb iw rfkill dnsmasq-base libpam-systemd
+pipewire-audio
+bluez
+
+# --- Fontes / X11 ---
+xorg fonts-noto-color-emoji fonts-liberation
+
+# ---- Aplicativos diferenciais ---
+neofetch netdiscover

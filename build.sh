@@ -2,6 +2,7 @@
 # =============================================================
 #  build.sh — gera a ISO do rkdxOS a partir do Ubuntu
 #  Uso:  sudo bash build.sh [build|clean|shell]
+#        sudo DESKTOP=trinity bash build.sh   (edição Trinity / visual KDE 3)
 #  Rodar em Linux (ou WSL2). Precisa de ~15 GB livres em $WORK.
 # =============================================================
 set -Eeuo pipefail
@@ -10,7 +11,8 @@ ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 # shellcheck disable=SC1090
 source <(sed 's/\r$//' "$ROOT/config/rkdxos.conf")
 
-WORK="${WORK:-/var/tmp/${DISTRO_ID}-build}"   # NÃO use /mnt/c ou /mnt/d (NTFS quebra permissões)
+case "$DESKTOP" in plasma|trinity) ;; *) echo "DESKTOP inválido: '$DESKTOP' (use plasma ou trinity)" >&2; exit 1 ;; esac
+WORK="${WORK:-/var/tmp/${DISTRO_ID}-build${ISO_EDITION}}"   # NÃO use /mnt/c ou /mnt/d (NTFS quebra permissões)
 CHROOT="$WORK/chroot"
 IMAGE="$WORK/image"
 OUT="${OUT:-$ROOT/out}"
@@ -50,6 +52,8 @@ host_deps() {
   log "Verificando dependências do host"
   local pkgs=(debootstrap squashfs-tools xorriso grub-common grub-pc-bin grub-efi-amd64-bin
               mtools dosfstools librsvg2-bin rsync file)
+  # edição Trinity: compila os .deb do rkdxInterface
+  [ "$DESKTOP" = trinity ] && pkgs+=(dpkg-dev debhelper fakeroot)
   local missing=() p
   for p in "${pkgs[@]}"; do dpkg -s "$p" &>/dev/null || missing+=("$p"); done
   if [ ${#missing[@]} -gt 0 ]; then
@@ -84,6 +88,24 @@ apply_overlay() {
   done
   chmod 0755 "$CHROOT"/usr/libexec/rkdxos/*.sh "$CHROOT"/usr/libexec/rkdxos/grub-install-safe \
              "$CHROOT"/etc/initramfs-tools/scripts/casper-bottom/*
+  if [ "$DESKTOP" = trinity ]; then
+    # O Calamares não sabe configurar o TDM: tira o módulo displaymanager da sequência
+    # (o TDM já é o gerenciador de login padrão e o sistema instalado não tem autologin)
+    sed -i '/^[[:space:]]*- displaymanager[[:space:]]*$/d' "$CHROOT/etc/calamares/settings.conf"
+    rm -rf "$CHROOT/etc/sddm.conf.d" "$CHROOT/etc/calamares/modules/displaymanager.conf"
+  fi
+}
+
+# Edição Trinity: gera os pacotes do rkdxInterface (visual + configs + meta-pacote)
+build_interface_debs() {
+  [ "$DESKTOP" = trinity ] || return 0
+  local dir="$INTERFACE_DIR"
+  case "$dir" in /*) ;; *) dir="$ROOT/$dir" ;; esac
+  [ -f "$dir/build-debs.sh" ] || die "INTERFACE_DIR='$INTERFACE_DIR' não tem build-debs.sh (projeto rkdxInterface)"
+  log "Gerando os pacotes da interface Trinity ($dir)"
+  rm -rf "$WORK/interface-debs"
+  bash "$dir/build-debs.sh" "$WORK/interface-debs"
+  ls "$WORK"/interface-debs/*.deb >/dev/null 2>&1 || die "nenhum .deb gerado em $WORK/interface-debs"
 }
 
 render_artwork() {
@@ -144,7 +166,14 @@ EOF
 run_chroot_setup() {
   log "Instalando o sistema dentro do chroot (demora)"
   install -d "$CHROOT/tmp/rkdxos"
-  cp "$ROOT/config/rkdxos.conf" "$ROOT"/config/packages/*.list "$CHROOT/tmp/rkdxos/"
+  local p="$ROOT/config/packages"
+  cp "$ROOT/config/rkdxos.conf" "$p/base.list" "$p/desktop-$DESKTOP.list" "$p/live.list" "$CHROOT/tmp/rkdxos/"
+  # o chroot roda com "env -i": fixa a edição escolhida (pode ter vindo do ambiente)
+  echo "DESKTOP=\"$DESKTOP\"" >> "$CHROOT/tmp/rkdxos/rkdxos.conf"
+  if [ "$DESKTOP" = trinity ]; then
+    install -d "$CHROOT/tmp/rkdxos/debs"
+    cp "$WORK"/interface-debs/*.deb "$CHROOT/tmp/rkdxos/debs/"
+  fi
   sed 's/\r$//' "$ROOT/scripts/chroot-setup.sh" > "$CHROOT/tmp/rkdxos/chroot-setup.sh"
   rm -f "$CHROOT/etc/resolv.conf"
   cp -L /etc/resolv.conf "$CHROOT/etc/resolv.conf"
@@ -223,6 +252,7 @@ case "${1:-build}" in
     bootstrap
     apply_overlay
     render_artwork
+    build_interface_debs
     run_chroot_setup
     build_image
     ;;

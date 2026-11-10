@@ -17,6 +17,14 @@ if [ -n "$(ls -A "$src" 2>/dev/null)" ]; then
 fi
 
 # 2) Papel de parede padrão (espera o plasmashell subir)
+#    No Trinity (TDE) o padrão já vem do perfil do Veredas (veredas-tde-settings).
+case ":${XDG_CURRENT_DESKTOP:-}:" in
+  *:TDE:*|*:Trinity:*)
+    mkdir -p "$(dirname "$flag")"
+    touch "$flag"
+    exit 0 ;;
+esac
+
 wp="$(cat /usr/share/rkdxos/default-wallpaper 2>/dev/null)"
 [ -n "$wp" ] || wp=/usr/share/wallpapers/rkdxos/contents/images/1920x1080.png
 

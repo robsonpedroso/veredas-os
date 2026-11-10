@@ -1,14 +1,32 @@
 #!/bin/sh
-# Sessão live: login automático no Plasma (X11) com o usuário do casper.
+# Sessão live: login automático com o usuário do casper.
+#  - edição Plasma:  SDDM, sessão Plasma (X11)
+#  - edição Trinity: TDM, sessão TDE
 PREREQ=""
 prereqs() { echo "$PREREQ"; }
 case "$1" in
   prereqs) prereqs; exit 0 ;;
 esac
 
+user="${USERNAME:-rkdx}"
+
+if [ -x /root/opt/trinity/bin/tdm ] && [ -x /root/usr/lib/veredas/veredas-ini-set ]; then
+  ini=/usr/lib/veredas/veredas-ini-set
+  rc=/etc/trinity/tdm/tdmrc
+  chroot /root "$ini" "$rc" "X-:0-Core" AutoLoginEnable true
+  chroot /root "$ini" "$rc" "X-:0-Core" AutoLoginUser "$user"
+  chroot /root "$ini" "$rc" "X-:0-Core" AutoLoginAgain true
+  # sessão padrão do usuário live = TDE
+  if [ -d "/root/home/$user" ]; then
+    printf '[Desktop]\nSession=trinity\n' > "/root/home/$user/.dmrc"
+    chroot /root chown "$user:$user" "/home/$user/.dmrc" 2>/dev/null || true
+  fi
+  exit 0
+fi
+
 mkdir -p /root/etc/sddm.conf.d
 cat > /root/etc/sddm.conf.d/zz-rkdxos-live.conf <<EOF
 [Autologin]
-User=${USERNAME:-rkdx}
+User=${user}
 Session=plasma
 EOF

@@ -32,5 +32,15 @@ rm -rf /etc/calamares /opt/rkdxos /etc/casper.conf \
        /usr/share/applications/rkdxos-install.desktop \
        /etc/initramfs-tools/scripts/casper-bottom/99rkdxos_autologin
 
+# 3) Edição Trinity: TDM como tela de login, sem login automático
+#    (o autologin da sessão live é escrito só na memória pelo casper,
+#     mas garante caso alguém tenha mudado o tdmrc da imagem)
+if [ -x /opt/trinity/bin/tdm ]; then
+  echo /opt/trinity/bin/tdm > /etc/X11/default-display-manager
+  if [ -f /etc/trinity/tdm/tdmrc ] && [ -x /usr/lib/veredas/veredas-ini-set ]; then
+    /usr/lib/veredas/veredas-ini-set /etc/trinity/tdm/tdmrc "X-:0-Core" AutoLoginEnable false
+  fi
+fi
+
 rm -f "$0"
 exit 0

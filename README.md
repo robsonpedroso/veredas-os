@@ -15,6 +15,23 @@ A ideia: vir com o essencial e deixar o usuário instalar o resto pela loja **Di
 | Removido | **Snap** bloqueado (`/etc/apt/preferences.d/nosnap.pref`) |
 | Instalador | Calamares (UEFI e BIOS, ext4/btrfs/xfs, criptografia opcional) |
 
+### Edição Trinity (visual do KDE 3)
+
+Com `DESKTOP="trinity"` no `config/rkdxos.conf` (ou `sudo DESKTOP=trinity bash build.sh`), a ISO
+vem com o **Trinity Desktop Environment (TDE)**, o fork mantido do KDE 3.5, com a cara do Veredas:
+
+| Área | Incluído |
+|---|---|
+| Desktop | TDE 14.1 (X11): painel Kicker clássico, menu K, estilo Plastik, ícones Crystal SVG |
+| Login / boot | TDM com tema Veredas, splash Veredas, Plymouth Veredas |
+| Apps | Konqueror, Konsole, Kate, Ark, KCalc, KSnapshot, KPDF, Gwenview, Firefox |
+| Programas | **Synaptic** + Flatpak/Flathub pelo terminal (sem Discover) |
+| Sistema | KNetworkManager (rede/Wi-Fi), TDEBluez, TDEPowersave, KMix |
+
+O visual e as configurações padrão vêm de pacotes `.deb` do projeto **rkdxInterface**
+(`INTERFACE_DIR` no `rkdxos.conf`, padrão `../rkdxInterface`), gerados automaticamente pelo build.
+A ISO sai como `out/veredas-1.00-amd64-trinity.iso`, sem sobrescrever a do Plasma.
+
 ## Como gerar a ISO (no Windows, via WSL2)
 
 1. Abra o Ubuntu do WSL:
@@ -27,6 +44,10 @@ A ideia: vir com o essencial e deixar o usuário instalar o resto pela loja **Di
    sudo bash build.sh
    ```
 3. A ISO sai em `out/veredas-1.00-amd64.iso` (+ `.sha256`).
+
+Edição Trinity: `sudo DESKTOP=trinity bash build.sh` → `out/veredas-1.00-amd64-trinity.iso`
+(pasta de trabalho separada: `/var/tmp/veredas-build-trinity`). Os comandos `iso`, `shell` e
+`clean` também aceitam `DESKTOP=trinity` na frente.
 
 Outros comandos:
 
@@ -48,8 +69,10 @@ sudo bash build.sh clean   # apaga a pasta de trabalho (/var/tmp/veredas-build)
 
 | Quero… | Edite |
 |---|---|
-| Nome, versão, idioma, mirror, kernel | `config/rkdxos.conf` |
-| Adicionar/remover programas | `config/packages/desktop.list` |
+| Nome, versão, idioma, mirror, kernel, interface (`DESKTOP`) | `config/rkdxos.conf` |
+| Programas das duas edições | `config/packages/base.list` |
+| Programas só do Plasma / só do Trinity | `config/packages/desktop-plasma.list` / `desktop-trinity.list` |
+| Visual e padrões do Trinity (cores, painel, login, splash) | projeto `rkdxInterface` |
 | Arquivos/configs dentro do sistema | `config/includes.chroot/` (espelha o `/`) |
 | Logo e wallpaper | `assets/logo.svg`, `assets/wallpaper.svg` |
 | Telas do instalador | `config/includes.chroot/etc/calamares/` |
@@ -79,6 +102,8 @@ grub-mkrescue ► veredas-1.00-amd64.iso      (boot BIOS + UEFI)
   `add-apt-repository` funcionam normalmente.
 
 ## Próximos passos (para virar uma distro "de verdade")
+
+Planos detalhados e status em [`docs/roadmap/`](docs/roadmap/README.md).
 
 - Transformar `includes.chroot` em pacotes `.deb` próprios (`veredas-settings`, `veredas-artwork`)
   e publicar num repositório APT assinado (`reprepro`/`aptly`). Assim, mudanças chegam por atualização.

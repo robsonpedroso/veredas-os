@@ -61,9 +61,41 @@ echo "keyboard-configuration keyboard-configuration/layoutcode string $KEYBOARD_
 log "Kernel"
 install_pkgs "$KERNEL_PKG"
 
-log "Pacotes do sistema (desktop.list)"
-mapfile -t PKGS < <(list "$D/desktop.list")
+log "Pacotes do sistema (base.list)"
+mapfile -t PKGS < <(list "$D/base.list")
 install_pkgs "${PKGS[@]}"
+
+if [ "$DESKTOP" = trinity ]; then
+  log "Repositório do Trinity (TDE)"
+  # O pacote trinity-keyring põe a chave em /etc/apt/trusted.gpg.d e a mantém
+  # atualizada. Antes de instalar o .deb baixado, confere a impressão digital.
+  k=/tmp/rkdxos/trinity-keyring
+  install -d "$k"
+  wget -qO "$k/keyring.deb" "$TRINITY_KEYRING_URL"
+  dpkg-deb -x "$k/keyring.deb" "$k/x"
+  if ! gpg --show-keys --with-colons "$k"/x/etc/apt/trusted.gpg.d/*.gpg 2>/dev/null \
+       | grep -q "^fpr:::::::::$TRINITY_KEY_FPR:"; then
+    echo "[chroot] trinity-keyring.deb não contém a chave $TRINITY_KEY_FPR — abortando" >&2
+    exit 1
+  fi
+  dpkg -i "$k/keyring.deb"
+  cat > /etc/apt/sources.list.d/trinity.sources <<EOF
+Types: deb
+URIs: $TRINITY_REPO
+Suites: $CODENAME
+Components: main deps
+Signed-By: /etc/apt/trusted.gpg.d/trinity-archive-keyring.gpg
+EOF
+  apt-get update
+
+  log "Interface Trinity (pacotes do rkdxInterface + desktop-trinity.list)"
+  mapfile -t PKGS < <(list "$D/desktop-trinity.list")
+  install_pkgs "$D"/debs/*.deb "${PKGS[@]}"
+else
+  log "Interface Plasma (desktop-plasma.list)"
+  mapfile -t PKGS < <(list "$D/desktop-plasma.list")
+  install_pkgs "${PKGS[@]}"
+fi
 
 log "Pacotes da sessão live (live.list)"
 mapfile -t PKGS < <(list "$D/live.list")
@@ -131,8 +163,9 @@ echo "$DISTRO_NAME $DISTRO_VERSION" > /etc/issue.net
 # Papel de parede padrão do Plasma (área de trabalho e tela de bloqueio):
 # vem de [Wallpaper] Image= no "defaults" de cada tema global. Desviado com
 # dpkg-divert para sobreviver a atualizações do plasma-workspace.
+#  (No Trinity o papel de parede padrão vem do veredas-tde-settings.)
 wp_pkg="$(cat /usr/share/rkdxos/default-wallpaper-package 2>/dev/null)"
-if [ -n "$wp_pkg" ] && [ -d "/usr/share/wallpapers/$wp_pkg" ]; then
+if [ "$DESKTOP" = plasma ] && [ -n "$wp_pkg" ] && [ -d "/usr/share/wallpapers/$wp_pkg" ]; then
   for d in /usr/share/plasma/look-and-feel/*/contents/defaults; do
     [ -e "$d" ] || continue
     divert "$d"
@@ -158,19 +191,33 @@ EOF
 
 # ------------------------------------------------------------------
 log "Serviços"
-systemctl enable NetworkManager.service sddm.service || true
+if [ "$DESKTOP" = trinity ]; then
+  # tdm.service só sobe se este arquivo apontar para o tdm (ExecStartPre do serviço)
+  echo /opt/trinity/bin/tdm > /etc/X11/default-display-manager
+  systemctl enable NetworkManager.service tdm.service || true
+else
+  systemctl enable NetworkManager.service sddm.service || true
+fi
 systemctl set-default graphical.target
 
-log "Tema do plymouth (Breeze)"
 # O hook do initramfs do Ubuntu só copia plymouthd/plymouth para o initrd se houver
 # um tema nas alternativas default.plymouth/text.plymouth. O postinst do
 # plymouth-theme-breeze remove essas alternativas, e o plymouth-theme-spinner (que
 # as cria) não entra com --no-install-recommends → "plymouthd not found" no boot.
 t=/usr/share/plymouth/themes
-update-alternatives --install $t/default.plymouth default.plymouth $t/breeze/breeze.plymouth 150
-update-alternatives --set default.plymouth $t/breeze/breeze.plymouth
-update-alternatives --install $t/text.plymouth text.plymouth $t/breeze-text/breeze-text.plymouth 150
-update-alternatives --set text.plymouth $t/breeze-text/breeze-text.plymouth
+if [ "$DESKTOP" = trinity ]; then
+  log "Tema do plymouth (Veredas)"
+  # a alternativa é registrada pelo veredas-tde-artwork; aqui só garante a escolha
+  update-alternatives --set default.plymouth $t/veredas/veredas.plymouth
+  update-alternatives --install $t/text.plymouth text.plymouth $t/text/text.plymouth 50
+  update-alternatives --set text.plymouth $t/text/text.plymouth
+else
+  log "Tema do plymouth (Breeze)"
+  update-alternatives --install $t/default.plymouth default.plymouth $t/breeze/breeze.plymouth 150
+  update-alternatives --set default.plymouth $t/breeze/breeze.plymouth
+  update-alternatives --install $t/text.plymouth text.plymouth $t/breeze-text/breeze-text.plymouth 150
+  update-alternatives --set text.plymouth $t/breeze-text/breeze-text.plymouth
+fi
 
 log "initramfs (com casper)"
 # -u só atualiza um initrd existente; se o kernel não gerou o dele, é preciso criar (-c)
