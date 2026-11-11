@@ -84,7 +84,7 @@ apply_overlay() {
   (cd "$src" && find . -type f -print0) | while IFS= read -r -d '' f; do
     sed -i -e 's/\r$//' \
            -e "s|@DISTRO_NAME@|$DISTRO_NAME|g" \
-           -e "s|@DISTRO_VERSION@|$DISTRO_VERSION|g" "$CHROOT/${f#./}"
+           -e "s|@DISTRO_VERSION@|$DISTRO_VERSION|g" \n           -e "s|@DISTRO_AUTHOR@|$DISTRO_AUTHOR|g" \n           -e "s|@DISTRO_AUTHOR_EMAIL@|$DISTRO_AUTHOR_EMAIL|g" \n           -e "s|@SUPPORT_URL@|$SUPPORT_URL|g" "$CHROOT/${f#./}"
   done
   chmod 0755 "$CHROOT"/usr/libexec/rkdxos/*.sh "$CHROOT"/usr/libexec/rkdxos/grub-install-safe \
              "$CHROOT"/etc/initramfs-tools/scripts/casper-bottom/*
@@ -113,12 +113,14 @@ render_artwork() {
   local a="$ROOT/assets"
   local wp="$CHROOT/usr/share/wallpapers/rkdxos/contents"
   local br="$CHROOT/etc/calamares/branding/rkdxos"
-  install -d "$wp/images" "$CHROOT/usr/share/pixmaps" "$br"
+  install -d "$wp/images" "$CHROOT/usr/share/pixmaps" "$br" "$CHROOT/usr/share/rkdxos/plymouth"
   rsvg-convert -w 1920 -h 1080 "$a/wallpaper.svg" -o "$wp/images/1920x1080.png"
   rsvg-convert -w 3840 -h 2160 "$a/wallpaper.svg" -o "$wp/images/3840x2160.png"
   rsvg-convert -w 400  -h 225  "$a/wallpaper.svg" -o "$wp/screenshot.png"
   rsvg-convert -w 256  -h 256  "$a/logo.svg"      -o "$CHROOT/usr/share/pixmaps/rkdxos.png"
   rsvg-convert -w 128  -h 128  "$a/logo.svg"      -o "$br/logo.png"
+  # logo da tela de boot do Plasma (o breeze usa 128x128; trocado no chroot-setup.sh)
+  rsvg-convert -w 128  -h 128  "$a/logo.svg"      -o "$CHROOT/usr/share/rkdxos/plymouth/logo.png"
   rsvg-convert -w 256  -h 256  "$a/logo.svg"      -o "$br/welcome.png"
   rsvg-convert -w 800  -h 450  "$a/wallpaper.svg" -o "$br/slide1.png"
   install_wallpapers
@@ -148,7 +150,7 @@ install_wallpapers() {
     install -m 0644 "$f" "$pkg/contents/images/$res.$ext"
     cat > "$pkg/metadata.json" <<EOF
 { "KPlugin": { "Id": "rkdxos-$slug", "Name": "${title//\"/\'}", "License": "CC-BY-SA-4.0",
-  "Authors": [ { "Name": "$DISTRO_NAME" } ] } }
+  "Authors": [ { "Name": "$DISTRO_AUTHOR", "Email": "$DISTRO_AUTHOR_EMAIL" } ] } }
 EOF
     if [ "$base" = "${DEFAULT_WALLPAPER:-}" ]; then
       default="/usr/share/rkdxos/wallpapers/$base"; default_pkg="rkdxos-$slug"

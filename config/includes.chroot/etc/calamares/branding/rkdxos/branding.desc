@@ -18,7 +18,7 @@ strings:
   shortVersionedName:  "@DISTRO_NAME@ @DISTRO_VERSION@"
   bootloaderEntryName: "@DISTRO_NAME@"
   productUrl:          ""
-  supportUrl:          ""
+  supportUrl:          "@SUPPORT_URL@"
   knownIssuesUrl:      ""
   releaseNotesUrl:     ""
   donateUrl:           ""

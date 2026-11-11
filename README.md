@@ -1,5 +1,7 @@
 # Veredas
 
+Criado por **Robson Pedroso** — <robson.pedroso@outlook.com>
+
 Distribuição Linux leve baseada no **Ubuntu 26.04 LTS**, com **KDE Plasma** mínimo.
 A ideia: vir com o essencial e deixar o usuário instalar o resto pela loja **Discover**
 (pacotes .deb do Ubuntu + apps Flatpak do Flathub).
@@ -78,8 +80,26 @@ sudo bash build.sh clean   # apaga a pasta de trabalho (/var/tmp/veredas-build)
 | Telas do instalador | `config/includes.chroot/etc/calamares/` |
 | Passos de instalação/configuração | `scripts/chroot-setup.sh` |
 
-Nos arquivos de `includes.chroot`, os marcadores `@DISTRO_NAME@` e `@DISTRO_VERSION@`
-são trocados automaticamente pelos valores do `rkdxos.conf`.
+Nos arquivos de `includes.chroot`, os marcadores `@DISTRO_NAME@`, `@DISTRO_VERSION@`,
+`@DISTRO_AUTHOR@`, `@DISTRO_AUTHOR_EMAIL@` e `@SUPPORT_URL@` são trocados automaticamente
+pelos valores do `rkdxos.conf`.
+
+### Criador, contato e links
+
+Os dados ficam em `config/rkdxos.conf` (`DISTRO_AUTHOR`, `DISTRO_AUTHOR_EMAIL`,
+`SUPPORT_URL`, `HOME_URL`). Mudando lá, tudo abaixo acompanha no próximo build,
+exceto as linhas marcadas como *fixo*.
+
+| Onde aparece | Arquivo | Valor |
+|---|---|---|
+| "Sobre este sistema" (`/etc/os-release`: `HOME_URL`, `SUPPORT_URL`, `VENDOR_NAME`) | `scripts/chroot-setup.sh` (bloco "Identidade da distro") | `HOME_URL` **vazio**; demais vêm do `rkdxos.conf` |
+| Arquivo de autoria `/usr/share/doc/<DISTRO_ID>/AUTHORS` | `scripts/chroot-setup.sh` (bloco "Identidade da distro") | vem do `rkdxos.conf` |
+| Botão de suporte na tela de boas-vindas do instalador | `config/includes.chroot/etc/calamares/branding/rkdxos/branding.desc` (`supportUrl`) | `@SUPPORT_URL@` |
+| Outros links do instalador (`productUrl`, `knownIssuesUrl`, `releaseNotesUrl`, `donateUrl`) | `config/includes.chroot/etc/calamares/branding/rkdxos/branding.desc` | **vazios** |
+| Quais botões o instalador mostra | `config/includes.chroot/etc/calamares/modules/welcome.conf` (`showSupportUrl`, `showKnownIssuesUrl`, `showReleaseNotesUrl`) | só suporte ligado |
+| Autor do papel de parede padrão | `config/includes.chroot/usr/share/wallpapers/rkdxos/metadata.json` | `@DISTRO_AUTHOR@` / `@DISTRO_AUTHOR_EMAIL@` |
+| Autor dos papéis de parede de `assets/wallpapers/` | `build.sh` (função `install_wallpapers`) | vem do `rkdxos.conf` |
+| Linha "Criado por" no topo deste README | `README.md` | *fixo* (editar à mão) |
 
 ## Como funciona (o mesmo modelo do Linux Mint)
 

@@ -134,10 +134,24 @@ log "os-prober sem detecção de macOS"
 # partição Apple que o os-prober acha, e elas não dão boot no macOS atual (APFS).
 # Desviar o teste do macOS (dpkg-divert sobrevive a upgrades) mantém a detecção
 # de Windows/outros Linux. No Mac, o macOS continua acessível segurando Option (⌥).
+# O arquivo desviado PRECISA sair da pasta: o 50mounted-tests executa todo arquivo
+# executável em mounted/* (um "20macosx.disabled" ali continuaria rodando).
+off=/usr/lib/os-probes.disabled
+install -d "$off"
+for f in /usr/lib/os-probes/mounted/*macosx* /usr/lib/os-probes/*macosx*; do
+  [ -e "$f" ] || continue
+  case "$f" in
+    *.disabled)  # desvio antigo (mesma pasta) de builds anteriores → desfaz
+      dpkg-divert --quiet --local --rename --remove "${f%.disabled}" ;;
+  esac
+done
 for f in /usr/lib/os-probes/mounted/*macosx /usr/lib/os-probes/*macosx; do
   [ -e "$f" ] || continue
-  dpkg-divert --quiet --local --rename --divert "$f.disabled" --add "$f"
+  dpkg-divert --quiet --local --rename --divert "$off/$(basename "$f")" --add "$f"
 done
+if ls /usr/lib/os-probes/mounted/ /usr/lib/os-probes/ 2>/dev/null | grep -q macosx; then
+  echo "[chroot] teste macosx do os-prober ainda presente" >&2; exit 1
+fi
 
 # ------------------------------------------------------------------
 log "Identidade da distro"
@@ -152,8 +166,16 @@ VERSION_CODENAME=$CODENAME
 ID=$DISTRO_ID
 ID_LIKE="ubuntu debian"
 HOME_URL="$HOME_URL"
+SUPPORT_URL="$SUPPORT_URL"
+VENDOR_NAME="$DISTRO_AUTHOR"
 UBUNTU_CODENAME=$CODENAME
 LOGO=rkdxos
+EOF
+install -d /usr/share/doc/$DISTRO_ID
+cat > /usr/share/doc/$DISTRO_ID/AUTHORS <<EOF
+$DISTRO_NAME $DISTRO_VERSION
+Criado por $DISTRO_AUTHOR <$DISTRO_AUTHOR_EMAIL>
+Baseado no Ubuntu ($CODENAME).
 EOF
 divert /etc/issue
 printf '%s %s \\n \\l\n\n' "$DISTRO_NAME" "$DISTRO_VERSION" > /etc/issue
@@ -217,6 +239,17 @@ else
   update-alternatives --set default.plymouth $t/breeze/breeze.plymouth
   update-alternatives --install $t/text.plymouth text.plymouth $t/breeze-text/breeze-text.plymouth 150
   update-alternatives --set text.plymouth $t/breeze-text/breeze-text.plymouth
+  # O breeze grava no título o PRETTY_NAME da máquina em que o Ubuntu compilou o
+  # pacote, que ainda estava em desenvolvimento → "Ubuntu ... (development branch)".
+  s=$t/breeze/breeze.script
+  divert "$s"
+  sed "s|^\([[:space:]]*global\.title\.text[[:space:]]*=\).*|\1 \"$DISTRO_NAME $DISTRO_VERSION\";|" "$s.distrib" > "$s"
+  grep -q "\"$DISTRO_NAME $DISTRO_VERSION\"" "$s" || { echo "[chroot] título do breeze.script não foi trocado" >&2; exit 1; }
+  # Logo do Plasma → logo da distro (gerado do assets/logo.svg pelo build.sh)
+  for img in $t/breeze/images/plasma.logo.png $t/breeze/images/16bit/plasma.logo.png; do
+    divert "$img"
+    install -m 0644 /usr/share/rkdxos/plymouth/logo.png "$img"
+  done
 fi
 
 log "initramfs (com casper)"
