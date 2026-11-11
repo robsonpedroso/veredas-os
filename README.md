@@ -1,6 +1,6 @@
 # Veredas
 
-Distribuição Linux leve baseada no **Ubuntu 24.04 LTS**, com **KDE Plasma** mínimo.
+Distribuição Linux leve baseada no **Ubuntu 26.04 LTS**, com **KDE Plasma** mínimo.
 A ideia: vir com o essencial e deixar o usuário instalar o resto pela loja **Discover**
 (pacotes .deb do Ubuntu + apps Flatpak do Flathub).
 

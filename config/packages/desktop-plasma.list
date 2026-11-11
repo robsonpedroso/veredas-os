@@ -7,7 +7,7 @@ plymouth-theme-breeze
 plasma-nm plasma-pa bluedevil
 
 # --- KDE Plasma (mínimo) ---
-kde-plasma-desktop plasma-workspace-wayland kwin-x11
+kde-plasma-desktop kwin-x11   # Plasma 6: wayland já vem no plasma-workspace
 sddm sddm-theme-breeze kde-config-sddm
 systemsettings kscreen powerdevil polkit-kde-agent-1 kio-extras
 breeze-gtk-theme kde-config-gtk-style xdg-desktop-portal-kde

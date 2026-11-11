@@ -64,7 +64,7 @@ Exemplo de `repo/conf/distributions`:
 ```
 Origin: Veredas
 Label: Veredas
-Codename: noble
+Codename: resolute
 Architectures: amd64 source
 Components: main
 Description: Pacotes próprios do Veredas
@@ -82,9 +82,9 @@ Roda como **usuário normal** (não `sudo`), dentro do WSL. A chave GPG fica no 
 |---|---|
 | `key` | Gera a chave GPG "Veredas Archive Signing Key" (ed25519), exporta a **pública** para `packages/veredas-archive-keyring/veredas-archive-keyring.gpg` e grava o ID em `repo/conf/distributions`. A **privada nunca vai para o git** (faça backup dela à parte: `gpg --export-secret-keys`). |
 | `build [pacote]` | Copia cada pasta de `packages/` para `/var/tmp/veredas-pkgbuild/` e roda `dpkg-buildpackage -us -uc -b`. Os `.deb` vão para `$REPO_DIR/incoming/`. Sem argumento, compila todos. |
-| `publish` | Copia `repo/conf/` para `$REPO_DIR/conf/`, roda `reprepro -b $REPO_DIR includedeb noble incoming/*.deb`, limpa `incoming/` e coloca a chave pública na raiz do repo (usada pelo build da ISO). |
+| `publish` | Copia `repo/conf/` para `$REPO_DIR/conf/`, roda `reprepro -b $REPO_DIR includedeb resolute incoming/*.deb`, limpa `incoming/` e coloca a chave pública na raiz do repo (usada pelo build da ISO). |
 | `serve` | `python3 -m http.server 8080` em `$REPO_DIR` para testar `apt` numa VM. |
-| `list` | `reprepro -b $REPO_DIR list noble`. |
+| `list` | `reprepro -b $REPO_DIR list resolute`. |
 
 - `REPO_DIR` padrão: `/var/tmp/veredas-repo` (sobrescrevível por variável de ambiente / `rkdxos.conf`).
 - Dependências do host (checar como em `host_deps()`): `reprepro dpkg-dev debhelper devscripts gnupg lintian`.
@@ -165,7 +165,7 @@ O repositório é **estático**: basta publicar o conteúdo de `$REPO_DIR` **sem
 | VPS + nginx | Controle total, domínio próprio | Manter o servidor |
 | Cloudflare R2 / S3 | Barato, escala | Script de sync |
 
-Com HTTPS, o pacote `apt-transport-https` não é mais necessário (já vem no apt do 24.04).
+Com HTTPS, o pacote `apt-transport-https` não é mais necessário (já vem no apt do 26.04).
 
 ## Checklist de implementação
 
@@ -184,7 +184,7 @@ Com HTTPS, o pacote `apt-transport-https` não é mais necessário (já vem no a
 
 1. `bash repo.sh key && bash repo.sh build && bash repo.sh publish` sem erros;
    `bash repo.sh list` mostra `veredas-hello` e `veredas-archive-keyring`.
-2. Assinatura válida: `gpg --verify /var/tmp/veredas-repo/dists/noble/InRelease`.
+2. Assinatura válida: `gpg --verify /var/tmp/veredas-repo/dists/resolute/InRelease`.
 3. `lintian` nos `.deb` sem erros graves.
 4. Teste de APT isolado: `bash repo.sh serve` e, em `sudo bash build.sh shell` (ou uma VM),
    adicionar a fonte com a chave → `apt update && apt install veredas-hello` → o comando roda e o

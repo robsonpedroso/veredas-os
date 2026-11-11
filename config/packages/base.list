@@ -25,4 +25,4 @@ bluez
 xorg fonts-noto-color-emoji fonts-liberation
 
 # ---- Aplicativos diferenciais ---
-neofetch netdiscover
+netdiscover
