@@ -17,11 +17,11 @@ strings:
   versionedName:       "@DISTRO_NAME@ @DISTRO_VERSION@"
   shortVersionedName:  "@DISTRO_NAME@ @DISTRO_VERSION@"
   bootloaderEntryName: "@DISTRO_NAME@"
-  productUrl:          ""
+  productUrl:          "@HOME_URL@"
   supportUrl:          "@SUPPORT_URL@"
   knownIssuesUrl:      ""
-  releaseNotesUrl:     ""
-  donateUrl:           ""
+  releaseNotesUrl:     "@RELEASE_NOTES_URL@"
+  donateUrl:           "@DONATE_URL@"
 
 # PNGs gerados pelo build.sh a partir de assets/*.svg
 images:

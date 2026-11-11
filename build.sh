@@ -84,7 +84,13 @@ apply_overlay() {
   (cd "$src" && find . -type f -print0) | while IFS= read -r -d '' f; do
     sed -i -e 's/\r$//' \
            -e "s|@DISTRO_NAME@|$DISTRO_NAME|g" \
-           -e "s|@DISTRO_VERSION@|$DISTRO_VERSION|g" \n           -e "s|@DISTRO_AUTHOR@|$DISTRO_AUTHOR|g" \n           -e "s|@DISTRO_AUTHOR_EMAIL@|$DISTRO_AUTHOR_EMAIL|g" \n           -e "s|@SUPPORT_URL@|$SUPPORT_URL|g" "$CHROOT/${f#./}"
+           -e "s|@DISTRO_VERSION@|$DISTRO_VERSION|g" \
+           -e "s|@DISTRO_AUTHOR@|$DISTRO_AUTHOR|g" \
+           -e "s|@DISTRO_AUTHOR_EMAIL@|$DISTRO_AUTHOR_EMAIL|g" \
+           -e "s|@HOME_URL@|$HOME_URL|g" \
+           -e "s|@RELEASE_NOTES_URL@|$RELEASE_NOTES_URL|g" \
+           -e "s|@DONATE_URL@|$DONATE_URL|g" \
+           -e "s|@SUPPORT_URL@|$SUPPORT_URL|g" "$CHROOT/${f#./}"
   done
   chmod 0755 "$CHROOT"/usr/libexec/rkdxos/*.sh "$CHROOT"/usr/libexec/rkdxos/grub-install-safe \
              "$CHROOT"/etc/initramfs-tools/scripts/casper-bottom/*

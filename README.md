@@ -81,22 +81,25 @@ sudo bash build.sh clean   # apaga a pasta de trabalho (/var/tmp/veredas-build)
 | Passos de instalação/configuração | `scripts/chroot-setup.sh` |
 
 Nos arquivos de `includes.chroot`, os marcadores `@DISTRO_NAME@`, `@DISTRO_VERSION@`,
-`@DISTRO_AUTHOR@`, `@DISTRO_AUTHOR_EMAIL@` e `@SUPPORT_URL@` são trocados automaticamente
+`@DISTRO_AUTHOR@`, `@DISTRO_AUTHOR_EMAIL@`, `@HOME_URL@`, `@SUPPORT_URL@`, `@RELEASE_NOTES_URL@` e `@DONATE_URL@` são trocados automaticamente
 pelos valores do `rkdxos.conf`.
 
 ### Criador, contato e links
 
 Os dados ficam em `config/rkdxos.conf` (`DISTRO_AUTHOR`, `DISTRO_AUTHOR_EMAIL`,
-`SUPPORT_URL`, `HOME_URL`). Mudando lá, tudo abaixo acompanha no próximo build,
+`SUPPORT_URL`, `HOME_URL`, `RELEASE_NOTES_URL`, `DONATE_URL`). Mudando lá, tudo abaixo acompanha no próximo build,
 exceto as linhas marcadas como *fixo*.
 
 | Onde aparece | Arquivo | Valor |
 |---|---|---|
-| "Sobre este sistema" (`/etc/os-release`: `HOME_URL`, `SUPPORT_URL`, `VENDOR_NAME`) | `scripts/chroot-setup.sh` (bloco "Identidade da distro") | `HOME_URL` **vazio**; demais vêm do `rkdxos.conf` |
+| "Sobre este sistema" (`/etc/os-release`: `HOME_URL`, `SUPPORT_URL`, `VENDOR_NAME`) | `scripts/chroot-setup.sh` (bloco "Identidade da distro") | vem do `rkdxos.conf` (`HOME_URL` = site do projeto; `SUPPORT_URL` = seção de instalação do site) |
 | Arquivo de autoria `/usr/share/doc/<DISTRO_ID>/AUTHORS` | `scripts/chroot-setup.sh` (bloco "Identidade da distro") | vem do `rkdxos.conf` |
 | Botão de suporte na tela de boas-vindas do instalador | `config/includes.chroot/etc/calamares/branding/rkdxos/branding.desc` (`supportUrl`) | `@SUPPORT_URL@` |
-| Outros links do instalador (`productUrl`, `knownIssuesUrl`, `releaseNotesUrl`, `donateUrl`) | `config/includes.chroot/etc/calamares/branding/rkdxos/branding.desc` | **vazios** |
-| Quais botões o instalador mostra | `config/includes.chroot/etc/calamares/modules/welcome.conf` (`showSupportUrl`, `showKnownIssuesUrl`, `showReleaseNotesUrl`) | só suporte ligado |
+| Site do projeto no instalador (`productUrl`) | `config/includes.chroot/etc/calamares/branding/rkdxos/branding.desc` | `@HOME_URL@` |
+| Botão de notas de versão do instalador (`releaseNotesUrl`) | `config/includes.chroot/etc/calamares/branding/rkdxos/branding.desc` | `@RELEASE_NOTES_URL@` (release do GitHub da versão) |
+| Botão de doação do instalador (`donateUrl`) | `config/includes.chroot/etc/calamares/branding/rkdxos/branding.desc` | `@DONATE_URL@` (seção `#apoie` do site: PIX, Bitcoin e GitHub Sponsors) |
+| Outros links do instalador (`knownIssuesUrl`) | `config/includes.chroot/etc/calamares/branding/rkdxos/branding.desc` | **vazios** |
+| Quais botões o instalador mostra | `config/includes.chroot/etc/calamares/modules/welcome.conf` (`showSupportUrl`, `showKnownIssuesUrl`, `showReleaseNotesUrl`) | suporte, notas de versão e doação ligados |
 | Autor do papel de parede padrão | `config/includes.chroot/usr/share/wallpapers/rkdxos/metadata.json` | `@DISTRO_AUTHOR@` / `@DISTRO_AUTHOR_EMAIL@` |
 | Autor dos papéis de parede de `assets/wallpapers/` | `build.sh` (função `install_wallpapers`) | vem do `rkdxos.conf` |
 | Linha "Criado por" no topo deste README | `README.md` | *fixo* (editar à mão) |
