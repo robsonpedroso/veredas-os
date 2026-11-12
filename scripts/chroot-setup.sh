@@ -123,6 +123,15 @@ if [ "${ENABLE_FLATHUB:-1}" = 1 ]; then
 fi
 
 # ------------------------------------------------------------------
+log "Atalho do Calamares no menu → lançador do Veredas"
+# O calamares.desktop do pacote usa "sudo -E calamares", mas o sudo-rs do Ubuntu
+# 26.04 ignora o -E e o Calamares não abre (sem DISPLAY/XAUTHORITY).
+# O pacote é removido no sistema instalado, então editar o arquivo basta.
+f=/usr/share/applications/calamares.desktop
+if [ -f "$f" ]; then
+  sed -i 's|^Exec=.*|Exec=/usr/libexec/rkdxos/install-launcher.sh|' "$f"
+fi
+
 log "Pacotes GRUB guardados para o instalador (EFI ou BIOS)"
 install -d /opt/rkdxos/debs
 chown _apt /opt/rkdxos/debs 2>/dev/null || true

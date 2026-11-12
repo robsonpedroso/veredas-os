@@ -29,6 +29,7 @@ apt-get -y autoremove --purge || true
 rm -rf /etc/calamares /opt/rkdxos /etc/casper.conf \
        /etc/xdg/autostart/rkdxos-live.desktop \
        /usr/libexec/rkdxos/live-session.sh \
+       /usr/libexec/rkdxos/install-launcher.sh \
        /usr/share/applications/rkdxos-install.desktop \
        /etc/initramfs-tools/scripts/casper-bottom/99rkdxos_autologin
 

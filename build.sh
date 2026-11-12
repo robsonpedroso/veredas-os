@@ -12,6 +12,9 @@ ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 source <(sed 's/\r$//' "$ROOT/config/rkdxos.conf")
 
 case "$DESKTOP" in plasma|trinity) ;; *) echo "DESKTOP inválido: '$DESKTOP' (use plasma ou trinity)" >&2; exit 1 ;; esac
+
+echo "Veredas $DISTRO_VERSION ($DESKTOP) — build.sh"
+
 WORK="${WORK:-/var/tmp/${DISTRO_ID}-build${ISO_EDITION}}"   # NÃO use /mnt/c ou /mnt/d (NTFS quebra permissões)
 CHROOT="$WORK/chroot"
 IMAGE="$WORK/image"
@@ -130,6 +133,20 @@ render_artwork() {
   rsvg-convert -w 256  -h 256  "$a/logo.svg"      -o "$br/welcome.png"
   rsvg-convert -w 800  -h 450  "$a/wallpaper.svg" -o "$br/slide1.png"
   install_wallpapers
+  # install_books
+}
+
+# Livros de assets/books/ → /usr/share/rkdxos/books (importados no Calibre no 1º login)
+install_books() {
+  local src="$ROOT/assets/books" store="$CHROOT/usr/share/rkdxos/books" f n=0
+  install -d "$store"
+  shopt -s nullglob nocaseglob
+  for f in "$src"/*.{epub,pdf,mobi,azw,azw3,kfx,fb2,djvu,cbz,cbr,txt,rtf,odt,docx,htmlz,lit}; do
+    install -m 0644 "$f" "$store/${f##*/}"
+    n=$((n + 1))
+  done
+  shopt -u nullglob nocaseglob
+  printf '    %d livro(s) para o Calibre\n' "$n"
 }
 
 # Imagens de assets/wallpapers/ → seletor do KDE + cópia para ~/Imagens no 1º login

@@ -77,6 +77,7 @@ sudo bash build.sh clean   # apaga a pasta de trabalho (/var/tmp/veredas-build)
 | Visual e padrões do Trinity (cores, painel, login, splash) | projeto `rkdxInterface` |
 | Arquivos/configs dentro do sistema | `config/includes.chroot/` (espelha o `/`) |
 | Logo e wallpaper | `assets/logo.svg`, `assets/wallpaper.svg` |
+| Livros que já vêm no Calibre | `assets/books/` (importados no 1º login) |
 | Telas do instalador | `config/includes.chroot/etc/calamares/` |
 | Passos de instalação/configuração | `scripts/chroot-setup.sh` |
 
