@@ -191,6 +191,45 @@ printf '%s %s \\n \\l\n\n' "$DISTRO_NAME" "$DISTRO_VERSION" > /etc/issue
 divert /etc/issue.net
 echo "$DISTRO_NAME $DISTRO_VERSION" > /etc/issue.net
 
+# Mensagem após o login no TTY (pam_motd): /etc/legal + /etc/update-motd.d/*.
+# O 00-header original usa lsb_release (que continua "Ubuntu" de propósito), então
+# ele é trocado por um que lê o os-release acima. Scripts com links/propaganda do
+# Ubuntu são desviados para FORA da pasta (o pam_motd roda tudo que fica lá).
+# Avisos úteis (atualizações, reboot necessário, fsck) continuam.
+divert /etc/legal
+cat > /etc/legal <<EOF
+
+O $DISTRO_NAME é baseado no Ubuntu. Os programas incluídos são software livre;
+os termos de cada um estão em /usr/share/doc/*/copyright.
+
+O $DISTRO_NAME é fornecido SEM QUALQUER GARANTIA, na extensão permitida pela lei.
+
+EOF
+motd_off=/usr/lib/rkdxos/motd.disabled
+install -d "$motd_off"
+for f in 00-header 10-help-text 50-motd-news 88-esm-announce \
+         91-contract-ua-esm-status 91-release-upgrade; do
+  [ -e "/etc/update-motd.d/$f" ] || continue
+  dpkg-divert --quiet --local --rename --divert "$motd_off/$f" --add "/etc/update-motd.d/$f"
+done
+cat > /etc/update-motd.d/00-header <<'EOF'
+#!/bin/sh
+# Cabeçalho do MOTD do Veredas (gerado por scripts/chroot-setup.sh).
+. /etc/os-release
+printf 'Bem-vindo ao %s (%s %s %s)\n' "$PRETTY_NAME" "$(uname -o)" "$(uname -r)" "$(uname -m)"
+printf '\n * Site:  %s\n * Ajuda: %s\n' "$HOME_URL" "$SUPPORT_URL"
+EOF
+chmod 755 /etc/update-motd.d/00-header
+[ -f /etc/default/motd-news ] && sed -i 's/^ENABLED=.*/ENABLED=0/' /etc/default/motd-news
+for f in 10-help-text 50-motd-news 88-esm-announce 91-contract-ua-esm-status 91-release-upgrade; do
+  if [ -e "/etc/update-motd.d/$f" ]; then
+    echo "[chroot] motd do Ubuntu ainda presente: $f" >&2; exit 1
+  fi
+done
+if grep -qi ubuntu /etc/update-motd.d/00-header; then
+  echo "[chroot] 00-header do motd ainda cita Ubuntu" >&2; exit 1
+fi
+
 # Papel de parede padrão do Plasma (área de trabalho e tela de bloqueio):
 # vem de [Wallpaper] Image= no "defaults" de cada tema global. Desviado com
 # dpkg-divert para sobreviver a atualizações do plasma-workspace.

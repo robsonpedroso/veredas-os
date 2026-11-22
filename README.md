@@ -94,6 +94,7 @@ exceto as linhas marcadas como *fixo*.
 | Onde aparece | Arquivo | Valor |
 |---|---|---|
 | "Sobre este sistema" (`/etc/os-release`: `HOME_URL`, `SUPPORT_URL`, `VENDOR_NAME`) | `scripts/chroot-setup.sh` (bloco "Identidade da distro") | vem do `rkdxos.conf` (`HOME_URL` = site do projeto; `SUPPORT_URL` = seção de instalação do site) |
+| Mensagem do TTY após o login (`/etc/update-motd.d/00-header`, `/etc/legal`; scripts do Ubuntu desviados para `/usr/lib/rkdxos/motd.disabled`) | `scripts/chroot-setup.sh` (bloco "Identidade da distro") | vem do `rkdxos.conf` (nome, versão, `HOME_URL`, `SUPPORT_URL`) |
 | Arquivo de autoria `/usr/share/doc/<DISTRO_ID>/AUTHORS` | `scripts/chroot-setup.sh` (bloco "Identidade da distro") | vem do `rkdxos.conf` |
 | Botão de suporte na tela de boas-vindas do instalador | `config/includes.chroot/etc/calamares/branding/rkdxos/branding.desc` (`supportUrl`) | `@SUPPORT_URL@` |
 | Site do projeto no instalador (`productUrl`) | `config/includes.chroot/etc/calamares/branding/rkdxos/branding.desc` | `@HOME_URL@` |
