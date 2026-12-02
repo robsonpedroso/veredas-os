@@ -1,1 +1,11 @@
 out/
+log/
+*.iso
+*.sha256
+*.log
+# chaves do repositório APT (docs/roadmap) — a privada nunca vai para o git
+*.key
+*.asc.private
+secring.*
+private-keys-v1.d/
+.env

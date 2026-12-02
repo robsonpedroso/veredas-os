@@ -88,7 +88,7 @@ Signed-By: /etc/apt/trusted.gpg.d/trinity-archive-keyring.gpg
 EOF
   apt-get update
 
-  log "Interface Trinity (pacotes do rkdxInterface + desktop-trinity.list)"
+  log "Interface Trinity (pacotes do veredas-tde + desktop-trinity.list)"
   mapfile -t PKGS < <(list "$D/desktop-trinity.list")
   install_pkgs "$D"/debs/*.deb "${PKGS[@]}"
 else

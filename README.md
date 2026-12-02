@@ -1,10 +1,40 @@
+<div align="center">
+
+<img src="assets/logo.svg" alt="Logo do Veredas" width="120">
+
 # Veredas
+
+### Distribuição Linux leve baseada no Ubuntu 26.04 LTS, com KDE Plasma mínimo
+
+Vem só com o essencial — o resto você instala pela loja **Discover**
+(pacotes `.deb` do Ubuntu + apps Flatpak do Flathub). Sem Snap.
+
+[![Download](https://img.shields.io/badge/download-v1.00-2ea44f?style=for-the-badge)](https://github.com/robsonpedroso/veredas/releases/tag/v1.00)
+[![Site](https://img.shields.io/badge/site-veredas-1d4ed8?style=for-the-badge)](https://robsonpedroso.github.io/veredas/)
+[![Apoie](https://img.shields.io/badge/apoie-PIX%20%C2%B7%20Bitcoin%20%C2%B7%20Sponsors-db2777?style=for-the-badge)](https://robsonpedroso.github.io/veredas/#apoie)
+
+![base](https://img.shields.io/badge/base-Ubuntu%2026.04%20LTS-E95420)
+![desktop](https://img.shields.io/badge/desktop-KDE%20Plasma-1D99F3)
+![edição](https://img.shields.io/badge/edi%C3%A7%C3%A3o-Trinity%20%28TDE%2014.1%29-6b7280)
+![boot](https://img.shields.io/badge/boot-BIOS%20%2B%20UEFI-374151)
+![instalador](https://img.shields.io/badge/instalador-Calamares-0f766e)
+![snap](https://img.shields.io/badge/snap-bloqueado-b91c1c)
+[![licença](https://img.shields.io/badge/licen%C3%A7a-MIT-eab308)](LICENSE)
+
+[Site](https://robsonpedroso.github.io/veredas/) ·
+[Download](https://github.com/robsonpedroso/veredas/releases/tag/v1.00) ·
+[Como gerar a ISO](#como-gerar-a-iso-no-windows-via-wsl2) ·
+[Como personalizar](#como-personalizar) ·
+[Contribuir](CONTRIBUTING.md)
+
+<img src="assets/wallpapers/veredas.png" alt="Papel de parede do Veredas" width="720">
 
 Criado por **Robson Pedroso** — <robson.pedroso@outlook.com>
 
-Distribuição Linux leve baseada no **Ubuntu 26.04 LTS**, com **KDE Plasma** mínimo.
-A ideia: vir com o essencial e deixar o usuário instalar o resto pela loja **Discover**
-(pacotes .deb do Ubuntu + apps Flatpak do Flathub).
+</div>
+
+> **Projeto de estudo.** O Veredas não recebe atualizações de segurança próprias — veja
+> [SECURITY.md](SECURITY.md) antes de usar.
 
 ## O que vem instalado
 
@@ -30,8 +60,12 @@ vem com o **Trinity Desktop Environment (TDE)**, o fork mantido do KDE 3.5, com 
 | Programas | **Synaptic** + Flatpak/Flathub pelo terminal (sem Discover) |
 | Sistema | KNetworkManager (rede/Wi-Fi), TDEBluez, TDEPowersave, KMix |
 
-O visual e as configurações padrão vêm de pacotes `.deb` do projeto **rkdxInterface**
-(`INTERFACE_DIR` no `rkdxos.conf`, padrão `../rkdxInterface`), gerados automaticamente pelo build.
+O visual e as configurações padrão vêm de pacotes `.deb` do projeto
+[**veredas-tde**](https://github.com/robsonpedroso/veredas-tde). Por padrão o build baixa os pacotes
+prontos da release (`INTERFACE_REPO` e `INTERFACE_VERSION` no `rkdxos.conf`) e confere o `SHA256SUMS`.
+Para desenvolver a interface localmente, deixe `INTERFACE_REPO` vazio e o build compila a partir da
+pasta `INTERFACE_DIR` (padrão `../rkdxInterface`):
+`sudo INTERFACE_REPO= DESKTOP=trinity bash build.sh`.
 A ISO sai como `out/veredas-1.00-amd64-trinity.iso`, sem sobrescrever a do Plasma.
 
 ## Como gerar a ISO (no Windows, via WSL2)
@@ -42,7 +76,7 @@ A ISO sai como `out/veredas-1.00-amd64-trinity.iso`, sem sobrescrever a do Plasm
    ```
 2. Rode o build (vai pedir a senha do sudo; leva de 20 a 40 min e precisa de **~15 GB** livres):
    ```bash
-   cd /mnt/d/dev/rkdxOsUbuntu
+   cd /mnt/d/dev/rkdxOsUbuntuVeredas
    sudo bash build.sh
    ```
 3. A ISO sai em `out/veredas-1.00-amd64.iso` (+ `.sha256`).
@@ -74,7 +108,7 @@ sudo bash build.sh clean   # apaga a pasta de trabalho (/var/tmp/veredas-build)
 | Nome, versão, idioma, mirror, kernel, interface (`DESKTOP`) | `config/rkdxos.conf` |
 | Programas das duas edições | `config/packages/base.list` |
 | Programas só do Plasma / só do Trinity | `config/packages/desktop-plasma.list` / `desktop-trinity.list` |
-| Visual e padrões do Trinity (cores, painel, login, splash) | projeto `rkdxInterface` |
+| Visual e padrões do Trinity (cores, painel, login, splash) | projeto `veredas-tde` |
 | Arquivos/configs dentro do sistema | `config/includes.chroot/` (espelha o `/`) |
 | Logo e wallpaper | `assets/logo.svg`, `assets/wallpaper.svg` |
 | Livros que já vêm no Calibre | `assets/books/` (importados no 1º login) |
@@ -137,3 +171,11 @@ Planos detalhados e status em [`docs/roadmap/`](docs/roadmap/README.md).
 - CI (GitHub Actions) gerando a ISO automaticamente.
 
 **Marca:** não use o nome "Ubuntu" nem o logo da Canonical no nome/arte da distro.
+
+## Contribuição, conduta, segurança e licença
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — como reportar problemas e enviar mudanças.
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — Contributor Covenant 2.1.
+- [SECURITY.md](SECURITY.md) — projeto de estudo, **sem atualizações de segurança próprias**.
+- [LICENSE](LICENSE) — MIT. A licença cobre os scripts, configurações e artes deste repositório;
+  os pacotes do Ubuntu e de terceiros incluídos na ISO mantêm suas próprias licenças.

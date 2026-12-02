@@ -55,8 +55,10 @@ host_deps() {
   log "Verificando dependências do host"
   local pkgs=(debootstrap squashfs-tools xorriso grub-common grub-pc-bin grub-efi-amd64-bin
               mtools dosfstools librsvg2-bin rsync file)
-  # edição Trinity: compila os .deb do rkdxInterface
-  [ "$DESKTOP" = trinity ] && pkgs+=(dpkg-dev debhelper fakeroot)
+  # edição Trinity: baixa os .deb da release (curl) ou compila da pasta local (dpkg-dev...)
+  if [ "$DESKTOP" = trinity ]; then
+    if [ -n "$INTERFACE_REPO" ]; then pkgs+=(curl ca-certificates); else pkgs+=(dpkg-dev debhelper fakeroot); fi
+  fi
   local missing=() p
   for p in "${pkgs[@]}"; do dpkg -s "$p" &>/dev/null || missing+=("$p"); done
   if [ ${#missing[@]} -gt 0 ]; then
@@ -105,16 +107,44 @@ apply_overlay() {
   fi
 }
 
-# Edição Trinity: gera os pacotes do rkdxInterface (visual + configs + meta-pacote)
+# Edição Trinity: pacotes do veredas-tde (visual + configs + meta-pacote) em $WORK/interface-debs
+#   INTERFACE_REPO preenchido → baixa os .deb da release v$INTERFACE_VERSION
+#   INTERFACE_REPO vazio      → compila a partir da pasta local INTERFACE_DIR
 build_interface_debs() {
   [ "$DESKTOP" = trinity ] || return 0
+  rm -rf "$WORK/interface-debs"
+  install -d "$WORK/interface-debs"
+  if [ -n "$INTERFACE_REPO" ]; then
+    fetch_interface_release
+  elif [ -n "$INTERFACE_DIR" ]; then
+    build_interface_local
+  else
+    die "edição Trinity: defina INTERFACE_REPO ou INTERFACE_DIR em config/rkdxos.conf"
+  fi
+  ls "$WORK"/interface-debs/*.deb >/dev/null 2>&1 || die "nenhum .deb em $WORK/interface-debs"
+}
+
+fetch_interface_release() {
+  local d="$WORK/interface-debs" base f
+  base="${INTERFACE_REPO%/}"; base="${base%.git}/releases/download/v$INTERFACE_VERSION"
+  log "Baixando os pacotes da interface Trinity (${INTERFACE_REPO##*/} v$INTERFACE_VERSION)"
+  curl -fsSL --retry 3 "$base/SHA256SUMS" -o "$d/SHA256SUMS" \
+    || die "não consegui baixar $base/SHA256SUMS (confira INTERFACE_REPO e INTERFACE_VERSION)"
+  while IFS= read -r f; do
+    case "$f" in */*|'') die "nome inválido no SHA256SUMS: '$f'" ;; *.deb) ;; *) continue ;; esac
+    echo "    $f"
+    curl -fsSL --retry 3 "$base/$f" -o "$d/$f" || die "falha ao baixar $base/$f"
+  done < <(awk '{ sub(/^\*/, "", $2); print $2 }' "$d/SHA256SUMS" | sed 's/\r$//')
+  (cd "$d" && sha256sum --quiet -c SHA256SUMS) || die "checksum dos pacotes da interface não confere"
+  rm -f "$d/SHA256SUMS"
+}
+
+build_interface_local() {
   local dir="$INTERFACE_DIR"
   case "$dir" in /*) ;; *) dir="$ROOT/$dir" ;; esac
-  [ -f "$dir/build-debs.sh" ] || die "INTERFACE_DIR='$INTERFACE_DIR' não tem build-debs.sh (projeto rkdxInterface)"
-  log "Gerando os pacotes da interface Trinity ($dir)"
-  rm -rf "$WORK/interface-debs"
+  [ -f "$dir/build-debs.sh" ] || die "INTERFACE_DIR='$INTERFACE_DIR' não tem build-debs.sh (projeto veredas-tde)"
+  log "Gerando os pacotes da interface Trinity a partir da pasta local ($dir)"
   bash "$dir/build-debs.sh" "$WORK/interface-debs"
-  ls "$WORK"/interface-debs/*.deb >/dev/null 2>&1 || die "nenhum .deb gerado em $WORK/interface-debs"
 }
 
 render_artwork() {

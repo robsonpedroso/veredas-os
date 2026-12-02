@@ -1,6 +1,6 @@
 # Edição Trinity (DESKTOP="trinity" em config/rkdxos.conf) — visual do KDE 3.
 #
-# O grosso vem do meta-pacote veredas-desktop-trinity (projeto rkdxInterface),
+# O grosso vem do meta-pacote veredas-desktop-trinity (projeto veredas-tde),
 # instalado a partir dos .deb gerados no build. Ele puxa o TDE, o TDM, os
 # aplicativos, Synaptic, Flatpak e o visual do Veredas. Aqui só entram extras.
 
