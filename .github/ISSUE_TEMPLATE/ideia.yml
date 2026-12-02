@@ -1,0 +1,14 @@
+name: Ideia ou melhoria
+description: Sugira algo novo para o Veredas
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Qual é a ideia?
+    validations:
+      required: true
+  - type: textarea
+    id: motivo
+    attributes:
+      label: Por que seria útil?

@@ -10,7 +10,8 @@ login automático, sem senha.
 - **Não use** o Veredas como sistema principal, em servidores, com dados sensíveis ou para
   operações bancárias.
 - Se encontrar um problema de segurança **nos scripts deste repositório** (por exemplo, algo que
-  exponha o computador de quem gera a ISO), abra uma issue descrevendo o problema
-  **sem incluir exploração detalhada**.
+  exponha o computador de quem gera a ISO), relate de forma **privada** pela aba
+  **Security → [Report a vulnerability](https://github.com/robsonpedroso/veredas-os/security/advisories/new)**,
+  em vez de abrir uma issue pública.
 - Vulnerabilidades em pacotes de terceiros (kernel, Ubuntu, KDE Plasma, Trinity, Firefox,
   Calamares…) devem ser relatadas aos respectivos projetos.

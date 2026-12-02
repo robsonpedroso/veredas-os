@@ -1,0 +1,44 @@
+name: Problema
+description: Algo não funcionou na ISO, na instalação ou no build
+labels: ["bug"]
+body:
+  - type: input
+    id: versao
+    attributes:
+      label: Versão da ISO
+      placeholder: veredas-1.00-amd64.iso
+    validations:
+      required: true
+  - type: dropdown
+    id: edicao
+    attributes:
+      label: Edição
+      options: [Plasma, Trinity]
+    validations:
+      required: true
+  - type: input
+    id: onde
+    attributes:
+      label: Onde rodou
+      placeholder: VirtualBox, Hyper-V, pendrive/hardware real...
+    validations:
+      required: true
+  - type: dropdown
+    id: boot
+    attributes:
+      label: Tipo de boot
+      options: [UEFI, BIOS, Não sei]
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: O que você fez, o que esperava e o que aconteceu
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log (se o problema for no build)
+      description: Saída do `build.sh` ou arquivos da pasta `log/`.
+      render: shell

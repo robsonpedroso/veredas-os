@@ -9,7 +9,7 @@
 Vem só com o essencial — o resto você instala pela loja **Discover**
 (pacotes `.deb` do Ubuntu + apps Flatpak do Flathub). Sem Snap.
 
-[![Download](https://img.shields.io/badge/download-v1.00-2ea44f?style=for-the-badge)](https://github.com/robsonpedroso/veredas/releases/tag/v1.00)
+[![Download](https://img.shields.io/badge/download-v1.00-2ea44f?style=for-the-badge)](https://github.com/robsonpedroso/veredas-os/releases/tag/v1.00)
 [![Site](https://img.shields.io/badge/site-veredas-1d4ed8?style=for-the-badge)](https://robsonpedroso.github.io/veredas/)
 [![Apoie](https://img.shields.io/badge/apoie-PIX%20%C2%B7%20Bitcoin%20%C2%B7%20Sponsors-db2777?style=for-the-badge)](https://robsonpedroso.github.io/veredas/#apoie)
 
@@ -22,7 +22,7 @@ Vem só com o essencial — o resto você instala pela loja **Discover**
 [![licença](https://img.shields.io/badge/licen%C3%A7a-MIT-eab308)](LICENSE)
 
 [Site](https://robsonpedroso.github.io/veredas/) ·
-[Download](https://github.com/robsonpedroso/veredas/releases/tag/v1.00) ·
+[Download](https://github.com/robsonpedroso/veredas-os/releases/tag/v1.00) ·
 [Como gerar a ISO](#como-gerar-a-iso-no-windows-via-wsl2) ·
 [Como personalizar](#como-personalizar) ·
 [Contribuir](CONTRIBUTING.md)
