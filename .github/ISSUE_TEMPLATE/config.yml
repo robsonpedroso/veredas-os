@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Site e instruções de instalação
+    url: https://robsonpedroso.github.io/veredas/#instalacao
+    about: Veja o passo a passo de instalação antes de abrir uma issue.
+  - name: Problema de segurança
+    url: https://github.com/robsonpedroso/veredas-os/security/advisories/new
+    about: Relate de forma privada, sem abrir issue pública.
