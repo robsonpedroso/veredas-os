@@ -15,6 +15,9 @@ install_pkgs() {
     -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold "$@"
 }
 
+# "apt-cache show" aceita nomes virtuais ou substituídos; o madison só lista os instaláveis
+available() { [ -n "$(apt-cache madison "$1" 2>/dev/null)" ]; }
+
 # ------------------------------------------------------------------
 log "Configuração básica"
 # Impede que serviços sejam iniciados dentro do chroot
@@ -92,14 +95,30 @@ EOF
   mapfile -t PKGS < <(list "$D/desktop-trinity.list")
   install_pkgs "$D"/debs/*.deb "${PKGS[@]}"
 else
-  log "Interface Plasma (desktop-plasma.list)"
-  mapfile -t PKGS < <(list "$D/desktop-plasma.list")
+  log "Interface $DESKTOP (desktop-$DESKTOP.list)"
+  mapfile -t PKGS < <(list "$D/desktop-$DESKTOP.list")
+  # Pacotes .deb na GNOME Software: plugin separado nas versões novas do Ubuntu
+  if [[ " ${PKGS[*]} " == *" gnome-software "* ]] && available gnome-software-plugin-deb; then
+    PKGS+=(gnome-software-plugin-deb)
+  fi
+  # LXQt: as traduções vêm em pacotes separados, e nem todos existem em toda versão
+  if [ "$DESKTOP" = lxqt ]; then
+    for p in "${PKGS[@]}" lxqt-globalkeys libfm-qt libfm-qt6 qt6-translations; do
+      if available "$p-l10n"; then PKGS+=("$p-l10n"); fi
+    done
+  fi
   install_pkgs "${PKGS[@]}"
 fi
 
 log "Pacotes da sessão live (live.list)"
 mapfile -t PKGS < <(list "$D/live.list")
 install_pkgs "${PKGS[@]}"
+
+if [ -n "${EXTRA_PACKAGES:-}" ]; then
+  log "Pacotes extras (EXTRA_PACKAGES)"
+  read -ra PKGS <<< "$EXTRA_PACKAGES"
+  install_pkgs "${PKGS[@]}"
+fi
 
 # ------------------------------------------------------------------
 if [ "${INCLUDE_FIREFOX:-1}" = 1 ]; then
@@ -243,6 +262,76 @@ if [ "$DESKTOP" = plasma ] && [ -n "$wp_pkg" ] && [ -d "/usr/share/wallpapers/$w
   done
 fi
 
+# Sessão de cada interface: usada na tela de login e no login automático da ISO
+# live (lida pelo 99rkdxos_autologin)
+session="$DESKTOP"
+if [ "$DESKTOP" = budgie ]; then session=budgie-desktop; fi
+install -d /usr/share/rkdxos
+echo "$session" > /usr/share/rkdxos/session
+
+# XFCE, Cinnamon, LXQt e Budgie: papel de parede do Veredas na tela de login
+# (theme.conf.user prevalece sobre o theme.conf do pacote) e sessão já escolhida nela.
+wp="$(cat /usr/share/rkdxos/default-wallpaper)"
+case "$DESKTOP" in xfce|cinnamon|lxqt|budgie)
+  sf="/usr/share/xsessions/$session.desktop"
+  [ -f "$sf" ] || sf="/usr/share/wayland-sessions/$session.desktop"
+  [ -f "$sf" ] || { echo "[chroot] sessão $session não encontrada" >&2; exit 1; }
+  sed -i 's/^Current=.*/Current=maldives/' /etc/sddm.conf.d/kde_settings.conf
+  printf '[General]\nbackground=%s\n' "$wp" > /usr/share/sddm/themes/maldives/theme.conf.user
+  install -d -o sddm -g sddm /var/lib/sddm
+  printf '[Last]\nSession=%s\n' "$sf" > /var/lib/sddm/state.conf
+  chown sddm:sddm /var/lib/sddm/state.conf ;;
+esac
+
+# Papel de parede da área de trabalho e ícones. O do XFCE depende do monitor:
+# é aplicado no first-login.sh.
+case "$DESKTOP" in
+  cinnamon|budgie|gnome)
+    uri="$(python3 -c 'import sys, urllib.parse as u; print("file://" + u.quote(sys.argv[1]))' "$wp")"
+    if [ "$DESKTOP" = cinnamon ]; then
+      cat <<EOF
+[org.cinnamon.desktop.background]
+picture-uri='$uri'
+
+[org.cinnamon.desktop.interface]
+icon-theme='Mint-Y'
+EOF
+    elif [ "$DESKTOP" = gnome ]; then
+      # O GNOME não tem ícones na área de trabalho: o instalador da ISO live vai para
+      # os favoritos (no sistema instalado o atalho não existe e o GNOME o ignora)
+      cat <<EOF
+[org.gnome.desktop.background:GNOME]
+picture-uri='$uri'
+picture-uri-dark='$uri'
+
+[org.gnome.desktop.screensaver:GNOME]
+picture-uri='$uri'
+
+[org.gnome.shell:GNOME]
+favorite-apps=['rkdxos-install.desktop', 'firefox.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Terminal.desktop', 'org.gnome.Software.desktop']
+EOF
+    else
+      cat <<EOF
+[org.gnome.desktop.background:Budgie]
+picture-uri='$uri'
+picture-uri-dark='$uri'
+
+[org.gnome.desktop.screensaver:Budgie]
+picture-uri='$uri'
+
+[org.gnome.desktop.interface:Budgie]
+icon-theme='Papirus'
+EOF
+    fi > /usr/share/glib-2.0/schemas/90_rkdxos.gschema.override
+    glib-compile-schemas /usr/share/glib-2.0/schemas ;;
+  lxqt)
+    # só as chaves que mudam: o resto vem de /usr/share/lxqt e /usr/share/pcmanfm-qt
+    install -d /etc/xdg/lxqt /etc/xdg/pcmanfm-qt/lxqt
+    printf '[General]\nwindow_manager=openbox\n' > /etc/xdg/lxqt/session.conf
+    printf '[General]\nicon_theme=Papirus\n' > /etc/xdg/lxqt/lxqt.conf
+    printf '[Desktop]\nWallpaper=%s\nWallpaperMode=zoom\n' "$wp" > /etc/xdg/pcmanfm-qt/lxqt/settings.conf ;;
+esac
+
 cat > /etc/default/keyboard <<EOF
 XKBMODEL="pc105"
 XKBLAYOUT="$KEYBOARD_LAYOUT"
@@ -265,6 +354,15 @@ if [ "$DESKTOP" = trinity ]; then
   # tdm.service só sobe se este arquivo apontar para o tdm (ExecStartPre do serviço)
   echo /opt/trinity/bin/tdm > /etc/X11/default-display-manager
   systemctl enable NetworkManager.service tdm.service || true
+elif [ "$DESKTOP" = gnome ]; then
+  echo /usr/sbin/gdm3 > /etc/X11/default-display-manager
+  ln -sf /usr/lib/systemd/system/gdm3.service /etc/systemd/system/display-manager.service
+  systemctl enable NetworkManager.service || true
+  # logo do Veredas na tela de login
+  f=/etc/gdm3/greeter.dconf-defaults
+  if [ -f "$f" ]; then
+    printf "\n[org/gnome/login-screen]\nlogo='/usr/share/rkdxos/plymouth/logo.png'\n" >> "$f"
+  fi
 else
   systemctl enable NetworkManager.service sddm.service || true
 fi

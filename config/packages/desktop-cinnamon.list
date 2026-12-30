@@ -1,0 +1,19 @@
+# Edição Cinnamon (DESKTOP="cinnamon" em config/rkdxos.conf) — a interface do Linux Mint
+
+language-pack-gnome-pt
+plymouth-theme-breeze      # não depende do Plasma
+
+# --- Cinnamon (rede, som e energia já vêm no painel) ---
+cinnamon mint-y-icons
+dbus-user-session xdg-desktop-portal-gtk xdg-desktop-portal-xapp
+# O sddm-theme-breeze puxaria o Plasma inteiro
+sddm sddm-theme-maldives
+blueman
+
+# --- Aplicativos (poucos, de propósito) ---
+gnome-terminal gnome-text-editor file-roller nemo-fileroller gnome-screenshot zenity
+gvfs-backends gvfs-fuse
+
+# --- Loja: o usuário instala o resto ---
+# (gnome-software-plugin-deb entra pelo chroot-setup.sh: não existe na 24.04)
+gnome-software gnome-software-plugin-flatpak flatpak packagekit

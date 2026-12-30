@@ -1,0 +1,23 @@
+# Edição XFCE (DESKTOP="xfce" em config/rkdxos.conf) — leve e tradicional
+
+language-pack-gnome-pt
+plymouth-theme-breeze      # não depende do Plasma
+
+# --- XFCE ---
+xfce4 xfce4-session xfce4-notifyd xfce4-power-manager xfce4-screensaver
+xfce4-whiskermenu-plugin xfce4-screenshooter
+greybird-gtk-theme elementary-xfce-icon-theme
+dbus-user-session policykit-1-gnome xdg-desktop-portal-gtk libglib2.0-bin
+# O sddm-theme-breeze puxaria o Plasma inteiro
+sddm sddm-theme-maldives
+
+# --- Rede / áudio / bluetooth no painel ---
+network-manager-gnome xfce4-pulseaudio-plugin pavucontrol blueman
+
+# --- Aplicativos (poucos, de propósito) ---
+xfce4-terminal mousepad file-roller zenity
+thunar-volman thunar-archive-plugin tumbler gvfs-backends gvfs-fuse
+
+# --- Loja: o usuário instala o resto ---
+# (gnome-software-plugin-deb entra pelo chroot-setup.sh: não existe na 24.04)
+gnome-software gnome-software-plugin-flatpak flatpak packagekit
