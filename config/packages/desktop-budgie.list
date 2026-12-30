@@ -1,0 +1,23 @@
+# Edição Budgie (DESKTOP="budgie" em config/rkdxos.conf) — moderna e simples
+# No Ubuntu 26.04 em diante o Budgie só tem sessão Wayland (compositor labwc).
+
+language-pack-gnome-pt
+plymouth-theme-breeze      # não depende do Plasma
+
+# --- Budgie (rede, som e energia já vêm no painel) ---
+budgie-desktop budgie-desktop-view
+labwc swaylock xwayland qt6-wayland   # sessão Wayland; qt6 = janela do instalador
+adwaita-icon-theme papirus-icon-theme
+dbus-user-session xdg-desktop-portal-gtk xdg-desktop-portal-wlr libglib2.0-bin
+# O sddm-theme-breeze puxaria o Plasma inteiro
+sddm sddm-theme-maldives
+network-manager-gnome blueman
+policykit-1-gnome          # sem ele, o applet de rede puxaria o gnome-shell
+
+# --- Aplicativos (poucos, de propósito) ---
+nemo nemo-fileroller gnome-terminal gnome-text-editor file-roller zenity
+gvfs-backends gvfs-fuse
+
+# --- Loja: o usuário instala o resto ---
+# (gnome-software-plugin-deb entra pelo chroot-setup.sh: não existe na 24.04)
+gnome-software gnome-software-plugin-flatpak flatpak packagekit

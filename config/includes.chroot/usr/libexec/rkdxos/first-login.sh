@@ -38,9 +38,9 @@ fi
 
 # 2) Papel de parede padrão (espera o plasmashell subir)
 #    No Trinity (TDE) o padrão já vem do perfil do Veredas (veredas-tde-settings);
-#    no Cinnamon, do 90_rkdxos.gschema.override (chroot-setup.sh).
+#    no Cinnamon, no Budgie, no LXQt e no GNOME, dos padrões gravados pelo chroot-setup.sh.
 case ":${XDG_CURRENT_DESKTOP:-}:" in
-  *:TDE:*|*:Trinity:*|*:X-Cinnamon:*)
+  *:TDE:*|*:Trinity:*|*:X-Cinnamon:*|*:Budgie:*|*:LXQt:*|*:GNOME:*)
     mkdir -p "$(dirname "$flag")"
     touch "$flag"
     exit 0 ;;

@@ -138,9 +138,11 @@ kernel() {
 }
 
 edicao() {
-  DESKTOP="$(ui --default-item "$DESKTOP" --menu "Interface gráfica" 14 70 4 \
+  DESKTOP="$(ui --default-item "$DESKTOP" --menu "Interface gráfica" 17 70 7 \
     plasma "KDE Plasma moderno" xfce "XFCE, leve e tradicional" \
-    cinnamon "Cinnamon, a do Linux Mint" trinity "Trinity, visual clássico do KDE 3")" || true
+    cinnamon "Cinnamon, a do Linux Mint" lxqt "LXQt, muito leve" \
+    budgie "Budgie, moderna e simples" gnome "GNOME, moderna e completa" \
+    trinity "Trinity, visual clássico do KDE 3")" || true
 }
 
 nome() {

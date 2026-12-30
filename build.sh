@@ -2,7 +2,7 @@
 # =============================================================
 #  build.sh — gera a ISO do rkdxOS a partir do Ubuntu
 #  Uso:  sudo bash build.sh [build|menu|iso|clean|shell]
-#        sudo DESKTOP=trinity bash build.sh   (ou plasma, xfce, cinnamon)
+#        sudo DESKTOP=trinity bash build.sh   (ou plasma, xfce, cinnamon, lxqt, budgie, gnome)
 #  Rodar em Linux (ou WSL2). Precisa de ~15 GB livres em $WORK.
 # =============================================================
 set -Eeuo pipefail
@@ -11,7 +11,7 @@ ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 # shellcheck disable=SC1090
 source <(sed 's/\r$//' "$ROOT/config/rkdxos.conf")
 
-case "$DESKTOP" in plasma|trinity|xfce|cinnamon) ;; *) echo "DESKTOP inválido: '$DESKTOP' (use plasma, trinity, xfce ou cinnamon)" >&2; exit 1 ;; esac
+case "$DESKTOP" in plasma|trinity|xfce|cinnamon|lxqt|budgie|gnome) ;; *) echo "DESKTOP inválido: '$DESKTOP' (use plasma, trinity, xfce, cinnamon, lxqt, budgie ou gnome)" >&2; exit 1 ;; esac
 
 echo "Veredas $DISTRO_VERSION ($DESKTOP) — build.sh"
 
@@ -100,9 +100,9 @@ apply_overlay() {
   done
   chmod 0755 "$CHROOT"/usr/libexec/rkdxos/*.sh "$CHROOT"/usr/libexec/rkdxos/grub-install-safe \
              "$CHROOT"/etc/initramfs-tools/scripts/casper-bottom/*
-  if [ "$DESKTOP" = trinity ]; then
-    # O Calamares não sabe configurar o TDM: tira o módulo displaymanager da sequência
-    # (o TDM já é o gerenciador de login padrão e o sistema instalado não tem autologin)
+  if [ "$DESKTOP" = trinity ] || [ "$DESKTOP" = gnome ]; then
+    # Sem SDDM (Trinity usa TDM; GNOME, GDM): tira o módulo displaymanager do Calamares
+    # (o gerenciador de login já é o padrão e o sistema instalado não tem autologin)
     sed -i '/^[[:space:]]*- displaymanager[[:space:]]*$/d' "$CHROOT/etc/calamares/settings.conf"
     rm -rf "$CHROOT/etc/sddm.conf.d" "$CHROOT/etc/calamares/modules/displaymanager.conf"
   fi

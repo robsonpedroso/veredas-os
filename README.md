@@ -68,11 +68,20 @@ pasta `INTERFACE_DIR` (padrão `../rkdxInterface`):
 `sudo INTERFACE_REPO= DESKTOP=trinity bash build.sh`.
 A ISO sai como `out/veredas-1.00-amd64-trinity.iso`, sem sobrescrever a do Plasma.
 
-### Edições XFCE e Cinnamon
+### Edições XFCE, Cinnamon, LXQt, Budgie e GNOME
 
-`DESKTOP="xfce"` (leve e tradicional) ou `DESKTOP="cinnamon"` (a interface do Linux Mint), no
-`config/rkdxos.conf` ou pelo menu. As duas usam a tela de login SDDM e a loja GNOME Software com
-Flathub. A ISO sai como `out/veredas-1.00-amd64-xfce.iso` ou `-cinnamon.iso`.
+Escolha no `DESKTOP` do `config/rkdxos.conf` ou pelo menu. A ISO sai com o nome da interface
+no final (ex.: `out/veredas-1.00-amd64-xfce.iso`). Todas têm Flathub e usam a tela
+de login SDDM, menos a do GNOME, que usa o GDM.
+
+| `DESKTOP` | Estilo | Loja |
+|---|---|---|
+| `xfce` | Leve e tradicional | GNOME Software |
+| `cinnamon` | A interface do Linux Mint | GNOME Software |
+| `lxqt` | Muito leve, em Qt | Discover |
+| `budgie` | Moderna e simples; só Wayland a partir do Ubuntu 26.04 | GNOME Software |
+| `gnome` | GNOME puro, sem os ajustes do Ubuntu | GNOME Software |
+
 **Experimentais:** ainda não foram testadas em VM.
 
 ## Como gerar a ISO (no Windows, via WSL2)
@@ -120,7 +129,7 @@ As escolhas são gravadas no `config/rkdxos.conf`. Para o resto, edite os arquiv
 |---|---|
 | Nome, versão, idioma, mirror, kernel, interface (`DESKTOP`) | `config/rkdxos.conf` |
 | Programas de todas as edições | `config/packages/base.list` (ou `EXTRA_PACKAGES` no `rkdxos.conf`) |
-| Programas de uma interface só | `config/packages/desktop-<interface>.list` (plasma, trinity, xfce, cinnamon) |
+| Programas de uma interface só | `config/packages/desktop-<interface>.list` (plasma, trinity, xfce, cinnamon, lxqt, budgie, gnome) |
 | Visual e padrões do Trinity (cores, painel, login, splash) | projeto `veredas-tde` |
 | Arquivos/configs dentro do sistema | `config/includes.chroot/` (espelha o `/`) |
 | Logo e wallpaper | `assets/logo.svg`, `assets/wallpaper.svg` |

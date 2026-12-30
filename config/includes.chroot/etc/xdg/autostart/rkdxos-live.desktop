@@ -2,5 +2,5 @@
 Type=Application
 Name=@DISTRO_NAME@ live session
 Exec=/usr/libexec/rkdxos/live-session.sh
-OnlyShowIn=KDE;TDE;XFCE;X-Cinnamon;
+OnlyShowIn=KDE;TDE;XFCE;X-Cinnamon;LXQt;Budgie;GNOME;
 NoDisplay=true

@@ -1,0 +1,19 @@
+# Edição GNOME (DESKTOP="gnome" em config/rkdxos.conf) — GNOME puro, sem os ajustes do Ubuntu
+# Usa o GDM: o bloqueio de tela do GNOME depende dele.
+
+language-pack-gnome-pt
+plymouth-theme-breeze      # não depende do Plasma
+
+# --- GNOME (rede, som e energia já vêm no painel) ---
+gnome-session gnome-shell gdm3 gnome-control-center
+gnome-shell-extension-prefs gnome-keyring power-profiles-daemon gnome-bluetooth-sendto
+xwayland qt6-wayland       # qt6 = janela do instalador
+dbus-user-session xdg-desktop-portal-gnome xdg-desktop-portal-gtk libglib2.0-bin
+
+# --- Aplicativos (poucos, de propósito) ---
+nautilus gnome-terminal gnome-text-editor zenity
+gvfs-backends gvfs-fuse
+
+# --- Loja: o usuário instala o resto ---
+# (gnome-software-plugin-deb entra pelo chroot-setup.sh: não existe na 24.04)
+gnome-software gnome-software-plugin-flatpak flatpak packagekit

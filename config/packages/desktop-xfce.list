@@ -7,7 +7,7 @@ plymouth-theme-breeze      # não depende do Plasma
 xfce4 xfce4-session xfce4-notifyd xfce4-power-manager xfce4-screensaver
 xfce4-whiskermenu-plugin xfce4-screenshooter
 greybird-gtk-theme elementary-xfce-icon-theme
-dbus-user-session mate-polkit xdg-desktop-portal-gtk libglib2.0-bin
+dbus-user-session policykit-1-gnome xdg-desktop-portal-gtk libglib2.0-bin
 # O sddm-theme-breeze puxaria o Plasma inteiro
 sddm sddm-theme-maldives
 

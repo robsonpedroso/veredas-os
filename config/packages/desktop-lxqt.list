@@ -1,0 +1,22 @@
+# Edição LXQt (DESKTOP="lxqt" em config/rkdxos.conf) — muito leve, em Qt
+# As traduções (pacotes *-l10n) entram pelo chroot-setup.sh.
+
+plymouth-theme-breeze      # não depende do Plasma
+
+# --- LXQt ---
+lxqt-core lxqt-session lxqt-panel lxqt-config lxqt-runner lxqt-notificationd
+lxqt-policykit lxqt-powermanagement lxqt-sudo lxqt-about lxqt-themes
+openbox papirus-icon-theme xscreensaver
+dbus-user-session xdg-desktop-portal-lxqt libglib2.0-bin
+# O sddm-theme-breeze puxaria o Plasma inteiro
+sddm sddm-theme-maldives
+
+# --- Rede / áudio / bluetooth no painel ---
+nm-tray pavucontrol-qt blueman
+
+# --- Aplicativos (poucos, de propósito) ---
+pcmanfm-qt qterminal featherpad lxqt-archiver screengrab kdialog
+gvfs-backends gvfs-fuse
+
+# --- Loja: o usuário instala o resto ---
+plasma-discover plasma-discover-backend-flatpak flatpak packagekit
