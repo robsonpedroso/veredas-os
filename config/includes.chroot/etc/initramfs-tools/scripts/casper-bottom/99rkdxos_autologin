@@ -1,6 +1,6 @@
 #!/bin/sh
 # Sessão live: login automático com o usuário do casper.
-#  - edição Plasma:  SDDM, sessão Plasma (X11)
+#  - Plasma, XFCE e Cinnamon: SDDM, sessão gravada em /usr/share/rkdxos/session
 #  - edição Trinity: TDM, sessão TDE
 PREREQ=""
 prereqs() { echo "$PREREQ"; }
@@ -24,9 +24,10 @@ if [ -x /root/opt/trinity/bin/tdm ] && [ -x /root/usr/lib/veredas/veredas-ini-se
   exit 0
 fi
 
+session="$(cat /root/usr/share/rkdxos/session 2>/dev/null)"
 mkdir -p /root/etc/sddm.conf.d
 cat > /root/etc/sddm.conf.d/zz-rkdxos-live.conf <<EOF
 [Autologin]
 User=${user}
-Session=plasma
+Session=${session:-plasma}
 EOF

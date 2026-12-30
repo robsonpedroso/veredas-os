@@ -92,14 +92,24 @@ EOF
   mapfile -t PKGS < <(list "$D/desktop-trinity.list")
   install_pkgs "$D"/debs/*.deb "${PKGS[@]}"
 else
-  log "Interface Plasma (desktop-plasma.list)"
-  mapfile -t PKGS < <(list "$D/desktop-plasma.list")
+  log "Interface $DESKTOP (desktop-$DESKTOP.list)"
+  mapfile -t PKGS < <(list "$D/desktop-$DESKTOP.list")
+  # Pacotes .deb na GNOME Software: plugin separado nas versões novas do Ubuntu
+  if [ "$DESKTOP" != plasma ] && apt-cache show gnome-software-plugin-deb >/dev/null 2>&1; then
+    PKGS+=(gnome-software-plugin-deb)
+  fi
   install_pkgs "${PKGS[@]}"
 fi
 
 log "Pacotes da sessão live (live.list)"
 mapfile -t PKGS < <(list "$D/live.list")
 install_pkgs "${PKGS[@]}"
+
+if [ -n "${EXTRA_PACKAGES:-}" ]; then
+  log "Pacotes extras (EXTRA_PACKAGES)"
+  read -ra PKGS <<< "$EXTRA_PACKAGES"
+  install_pkgs "${PKGS[@]}"
+fi
 
 # ------------------------------------------------------------------
 if [ "${INCLUDE_FIREFOX:-1}" = 1 ]; then
@@ -242,6 +252,33 @@ if [ "$DESKTOP" = plasma ] && [ -n "$wp_pkg" ] && [ -d "/usr/share/wallpapers/$w
     sed "s|^Image=.*|Image=$wp_pkg|" "$d.distrib" > "$d"
   done
 fi
+
+# XFCE e Cinnamon: papel de parede do Veredas na tela de login (theme.conf.user
+# prevalece sobre o theme.conf do pacote) e a sessão X11 já escolhida nela.
+# O papel de parede do XFCE depende do monitor: é aplicado no first-login.sh.
+if [ "$DESKTOP" = xfce ] || [ "$DESKTOP" = cinnamon ]; then
+  wp="$(cat /usr/share/rkdxos/default-wallpaper)"
+  [ -f "/usr/share/xsessions/$DESKTOP.desktop" ] || { echo "[chroot] sessão $DESKTOP não encontrada" >&2; exit 1; }
+  sed -i 's/^Current=.*/Current=maldives/' /etc/sddm.conf.d/kde_settings.conf
+  printf '[General]\nbackground=%s\n' "$wp" > /usr/share/sddm/themes/maldives/theme.conf.user
+  install -d -o sddm -g sddm /var/lib/sddm
+  printf '[Last]\nSession=/usr/share/xsessions/%s.desktop\n' "$DESKTOP" > /var/lib/sddm/state.conf
+  chown sddm:sddm /var/lib/sddm/state.conf
+fi
+if [ "$DESKTOP" = cinnamon ]; then
+  uri="$(python3 -c 'import sys, urllib.parse as u; print("file://" + u.quote(sys.argv[1]))' "$wp")"
+  cat > /usr/share/glib-2.0/schemas/90_rkdxos.gschema.override <<EOF
+[org.cinnamon.desktop.background]
+picture-uri='$uri'
+
+[org.cinnamon.desktop.interface]
+icon-theme='Mint-Y'
+EOF
+  glib-compile-schemas /usr/share/glib-2.0/schemas
+fi
+# Sessão do login automático da ISO live (lida pelo 99rkdxos_autologin)
+install -d /usr/share/rkdxos
+echo "$DESKTOP" > /usr/share/rkdxos/session
 
 cat > /etc/default/keyboard <<EOF
 XKBMODEL="pc105"

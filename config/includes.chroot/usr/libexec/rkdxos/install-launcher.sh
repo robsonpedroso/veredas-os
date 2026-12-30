@@ -35,6 +35,8 @@ if [ $rc -ne 0 ]; then
     kdialog --error "$msg" >/dev/null 2>&1
   elif [ -x /opt/trinity/bin/kdialog ]; then
     /opt/trinity/bin/kdialog --error "$msg" >/dev/null 2>&1
+  elif command -v zenity >/dev/null 2>&1; then
+    zenity --error --text="$msg" >/dev/null 2>&1
   fi
 fi
 exit $rc

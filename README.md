@@ -68,6 +68,13 @@ pasta `INTERFACE_DIR` (padrão `../rkdxInterface`):
 `sudo INTERFACE_REPO= DESKTOP=trinity bash build.sh`.
 A ISO sai como `out/veredas-1.00-amd64-trinity.iso`, sem sobrescrever a do Plasma.
 
+### Edições XFCE e Cinnamon
+
+`DESKTOP="xfce"` (leve e tradicional) ou `DESKTOP="cinnamon"` (a interface do Linux Mint), no
+`config/rkdxos.conf` ou pelo menu. As duas usam a tela de login SDDM e a loja GNOME Software com
+Flathub. A ISO sai como `out/veredas-1.00-amd64-xfce.iso` ou `-cinnamon.iso`.
+**Experimentais:** ainda não foram testadas em VM.
+
 ## Como gerar a ISO (no Windows, via WSL2)
 
 1. Abra o Ubuntu do WSL:
@@ -88,6 +95,7 @@ Edição Trinity: `sudo DESKTOP=trinity bash build.sh` → `out/veredas-1.00-amd
 Outros comandos:
 
 ```bash
+sudo bash build.sh menu    # escolhe as opções em um menu e gera a ISO
 sudo bash build.sh shell   # entra no sistema construído para testar comandos
 sudo bash build.sh clean   # apaga a pasta de trabalho (/var/tmp/veredas-build)
 ```
@@ -103,11 +111,16 @@ sudo bash build.sh clean   # apaga a pasta de trabalho (/var/tmp/veredas-build)
 
 ## Como personalizar
 
+O jeito mais fácil é `sudo bash build.sh menu`: escolhe a versão do Ubuntu e o kernel (listas
+buscadas na internet), interface, nome, versão, papel de parede, Firefox, Flathub, pacotes extras e
+compressão. O Veredas é desenvolvido no Ubuntu 26.04: em outra base, teste a ISO em uma VM.
+As escolhas são gravadas no `config/rkdxos.conf`. Para o resto, edite os arquivos:
+
 | Quero… | Edite |
 |---|---|
 | Nome, versão, idioma, mirror, kernel, interface (`DESKTOP`) | `config/rkdxos.conf` |
-| Programas das duas edições | `config/packages/base.list` |
-| Programas só do Plasma / só do Trinity | `config/packages/desktop-plasma.list` / `desktop-trinity.list` |
+| Programas de todas as edições | `config/packages/base.list` (ou `EXTRA_PACKAGES` no `rkdxos.conf`) |
+| Programas de uma interface só | `config/packages/desktop-<interface>.list` (plasma, trinity, xfce, cinnamon) |
 | Visual e padrões do Trinity (cores, painel, login, splash) | projeto `veredas-tde` |
 | Arquivos/configs dentro do sistema | `config/includes.chroot/` (espelha o `/`) |
 | Logo e wallpaper | `assets/logo.svg`, `assets/wallpaper.svg` |

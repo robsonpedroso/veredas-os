@@ -37,9 +37,10 @@ fi
 # fi
 
 # 2) Papel de parede padrão (espera o plasmashell subir)
-#    No Trinity (TDE) o padrão já vem do perfil do Veredas (veredas-tde-settings).
+#    No Trinity (TDE) o padrão já vem do perfil do Veredas (veredas-tde-settings);
+#    no Cinnamon, do 90_rkdxos.gschema.override (chroot-setup.sh).
 case ":${XDG_CURRENT_DESKTOP:-}:" in
-  *:TDE:*|*:Trinity:*)
+  *:TDE:*|*:Trinity:*|*:X-Cinnamon:*)
     mkdir -p "$(dirname "$flag")"
     touch "$flag"
     exit 0 ;;
@@ -47,6 +48,26 @@ esac
 
 wp="$(cat /usr/share/rkdxos/default-wallpaper 2>/dev/null)"
 [ -n "$wp" ] || wp=/usr/share/wallpapers/rkdxos/contents/images/1920x1080.png
+
+# XFCE: o papel de parede é guardado por monitor e por área de trabalho
+case ":${XDG_CURRENT_DESKTOP:-}:" in
+  *:XFCE:*)
+    def() { xfconf-query -c "$1" -p "$2" -n -t string -s "$3" 2>/dev/null || xfconf-query -c "$1" -p "$2" -s "$3"; }
+    ok=0
+    for m in $(xrandr --listactivemonitors 2>/dev/null | awk 'NR > 1 { print $NF }'); do
+      for w in 0 1 2 3; do
+        def xfce4-desktop "/backdrop/screen0/monitor$m/workspace$w/last-image" "$wp" && ok=1
+      done
+    done
+    def xsettings /Net/ThemeName Greybird
+    def xsettings /Net/IconThemeName elementary-xfce
+    def xfwm4 /general/theme Greybird
+    if [ $ok = 1 ]; then
+      mkdir -p "$(dirname "$flag")"
+      touch "$flag"
+    fi
+    exit 0 ;;
+esac
 
 i=0
 while [ $i -lt 30 ] && ! pgrep -u "$(id -u)" -x plasmashell >/dev/null; do

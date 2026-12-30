@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # =============================================================
 #  build.sh — gera a ISO do rkdxOS a partir do Ubuntu
-#  Uso:  sudo bash build.sh [build|clean|shell]
-#        sudo DESKTOP=trinity bash build.sh   (edição Trinity / visual KDE 3)
+#  Uso:  sudo bash build.sh [build|menu|iso|clean|shell]
+#        sudo DESKTOP=trinity bash build.sh   (ou plasma, xfce, cinnamon)
 #  Rodar em Linux (ou WSL2). Precisa de ~15 GB livres em $WORK.
 # =============================================================
 set -Eeuo pipefail
@@ -11,7 +11,7 @@ ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 # shellcheck disable=SC1090
 source <(sed 's/\r$//' "$ROOT/config/rkdxos.conf")
 
-case "$DESKTOP" in plasma|trinity) ;; *) echo "DESKTOP inválido: '$DESKTOP' (use plasma ou trinity)" >&2; exit 1 ;; esac
+case "$DESKTOP" in plasma|trinity|xfce|cinnamon) ;; *) echo "DESKTOP inválido: '$DESKTOP' (use plasma, trinity, xfce ou cinnamon)" >&2; exit 1 ;; esac
 
 echo "Veredas $DISTRO_VERSION ($DESKTOP) — build.sh"
 
@@ -27,6 +27,7 @@ usage() {
   cat <<EOF
 Uso: sudo bash build.sh [comando]
   build   (padrão) gera a ISO do zero
+  menu    escolhe as opções em um menu, salva no rkdxos.conf e gera a ISO
   iso     só refaz a ISO a partir do chroot já construído (rápido)
   clean   apaga a pasta de trabalho ($WORK)
   shell   abre um shell dentro do chroot já construído
@@ -299,6 +300,14 @@ EOF
 
 # ------------------------------------------------------------------
 [ "$(id -u)" -eq 0 ] || die "rode como root: sudo bash build.sh"
+
+if [ "${1:-}" = menu ]; then
+  rc=0; bash "$ROOT/scripts/menu.sh" || rc=$?
+  case "$rc" in 0) ;; 10) exit 0 ;; *) exit "$rc" ;; esac
+  # recomeça com o .conf novo; sem DESKTOP no ambiente, vale o que foi salvo
+  exec env -u DESKTOP bash "$ROOT/build.sh" build
+fi
+
 trap umount_chroot EXIT
 
 case "${1:-build}" in

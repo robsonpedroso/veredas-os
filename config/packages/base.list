@@ -1,6 +1,6 @@
-# Pacotes comuns às duas edições (Plasma e Trinity). Um ou mais por linha, "#" = comentário.
+# Pacotes comuns a todas as edições. Um ou mais por linha, "#" = comentário.
 # Instalados com --no-install-recommends: só entra o que está aqui + dependências.
-# Os pacotes de cada interface ficam em desktop-plasma.list e desktop-trinity.list.
+# Os pacotes de cada interface ficam em desktop-<interface>.list.
 
 # --- Base ---
 ubuntu-minimal sudo locales tzdata keyboard-configuration console-setup
